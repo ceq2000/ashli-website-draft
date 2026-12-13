@@ -79,6 +79,14 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 - Don't tint her photographs.
 - Don't use burgundy for warnings or errors. Use plain words in the text colour.
 
+## 7a. Ashli's drawings
+Black line drawings, kept as originals in `brand/artwork/` (duplicates removed). Use them in one colour only, the text colour: the site shows them as masks, so they turn soft white in dark mode by themselves. Never fill them with burgundy or put them on a photo.
+- Book logos: `logo-look-closer`, `logo-colour-what-you-feel` (on the Books page; Look Closer also on Home).
+- Meditations: `moon-sleeper-lotus` (Books page and Home), `moon-sleeper`.
+- Colouring and art: `lotus-pencil-heart`, `heart-palette`, `heart-sunflower`. Kids' books: `kids-magnifier-ladybird`.
+- My Image mark candidates: `butterfly-figure-solid`, `butterfly-figure-outline` (and `-2`), `lotus-figure`, `magnifier-butterfly`, `butterfly-ripple`.
+
 ## 8. Still open
-1. Logo: the "i" with ripples in her PDF was drawn for Imago Methods. My Image needs its own mark, or a wordmark only.
+1. Logo: Ashli sent her drawings (13 Dec, now in `brand/artwork/`). Candidates for the My Image mark: butterfly figure solid, butterfly figure outline, lotus figure, butterfly in a magnifier. The ripple "i" was drawn for Imago Methods. Or use the name alone as a wordmark.
 2. Fonts: keep Newsreader and Instrument Sans, or switch to Cormorant Infant and Jost.
+3. Spelling: the colouring book logo says "Color What You Feel"; the site says "Colour". Pick one.

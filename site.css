@@ -138,3 +138,6 @@ ol.path li small{display:block;font:400 13px "Instrument Sans",sans-serif;color:
 .mine li.soon{color:var(--soft);font-size:16px;font-family:"Instrument Sans",sans-serif;border-top-color:var(--line)}
 @media(max-width:820px){ol.path,.items.four-up{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}ol.path li{padding-bottom:14px}}
 @media(max-width:420px){.items.four-up{grid-template-columns:minmax(0,1fr)}}
+/* Ashli's line drawings: one-colour PNG masks, so they take the text colour in light and dark mode */
+.art{display:block;height:150px;width:100%;max-width:100%;background:var(--ink);-webkit-mask:var(--art) left center/contain no-repeat;mask:var(--art) left center/contain no-repeat;margin:0 0 14px}
+.items.four-up .art{height:96px}
