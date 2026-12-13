@@ -112,6 +112,13 @@ footer{background:var(--night);color:#a9a49c;padding:40px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer b{color:#f1efec;font:400 22px "DM Serif Display",serif}
 
+/* section accent */
+section h2::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--red);margin-bottom:18px}
+body.per #about{--red:#94661c}body.per #approach{--red:#4f7360}body.per #book{--red:#3f6a8c}body.per #gallery{--red:#94661c}body.per #shop{--red:#7a4a6a}body.per #contact{--red:#2f6f73}
+.draft .sep{width:1px;align-self:stretch;background:#ddd;margin:0 4px}
+.draft>div{flex-shrink:0}.draft button{flex-shrink:0}
+@media(max-width:700px){body{padding-bottom:130px}.draft{flex-wrap:wrap;width:calc(100% - 16px);gap:6px}.draft .sep{display:none}.draft>div{flex:1 1 100%;overflow-x:auto;order:2}.draft #cols{order:4}.draft span:last-of-type{order:3}}
+
 /* draft bar */
 .draft{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;background:#fff;color:#111;border-radius:14px;box-shadow:0 8px 30px #0005;padding:8px 10px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 16px);overflow-x:auto}
 .draft span{font-size:13px;font-weight:700;padding:0 6px;white-space:nowrap;color:var(--red)}
@@ -126,7 +133,7 @@ footer b{color:#f1efec;font:400 22px "DM Serif Display",serif}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><span data-name>Images of Self</span><i>.</i></a>
+    <a class="brand" href="#top"><span data-name>My Image</span><i>.</i></a>
     <nav aria-label="Sections">
       <a href="#about">About</a><a href="#approach">Approach</a><a href="#sessions">Sessions</a><a href="#book">The book</a><a href="#shop">Shop</a><a href="#contact">Contact</a>
     </nav>
@@ -138,7 +145,7 @@ footer b{color:#f1efec;font:400 22px "DM Serif Display",serif}
 
 <div class="hero" id="top">
   <div class="copy">
-    <h1 data-name>Images of Self</h1>
+    <h1 data-name>My Image</h1>
     <p class="lead">Your photographs already hold part of your story. Let's look at them together, gently, and see what they have to say.</p>
     <div class="cta">
       <a class="btn" href="#sessions">Book a session</a>
@@ -190,7 +197,7 @@ footer b{color:#f1efec;font:400 22px "DM Serif Display",serif}
       <ul class="sess-list">
         <li><span>Online</span>By video, wherever you are in Europe or the US</li>
         <li><span>In person</span>In Switzerland (location to confirm)</li>
-        <li><span>Languages</span>English, with Italian, Spanish, French and German to come</li>
+        <li><span>Languages</span>English, Italian, Spanish, French and German</li>
       </ul>
       <a class="btn" href="#" id="bookLink">Book a session</a>
       <p class="note" style="margin-top:14px">The booking button will open a free scheduling page (such as Calendly) once it's set up.</p>
@@ -289,7 +296,7 @@ footer b{color:#f1efec;font:400 22px "DM Serif Display",serif}
 
 <footer>
   <div class="wrap">
-    <b data-name>Images of Self</b>
+    <b data-name>My Image</b>
     <span>Ashli Sartorelli · Therapeutic photography counselling · Switzerland</span>
     <span><a href="#privacy">Privacy and safety</a> · © 2027</span>
   </div>
@@ -298,27 +305,35 @@ footer b{color:#f1efec;font:400 22px "DM Serif Display",serif}
 <div class="draft" role="group" aria-label="Draft name picker">
   <span>Draft name:</span>
   <div id="names" style="display:flex;gap:6px"></div>
+  <i class="sep"></i><span>Colour:</span>
+  <div id="cols" style="display:flex;gap:6px"><button data-c="one">One colour</button><button data-c="per">Colour per section</button></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-  const NAMES=["Images of Self","Seeing Through Images","Through Images","Lens of Focus"];
+  const NAMES=["My Image","Images of Self","Seeing Through Images","Through Images","Lens of Focus"];
   const box=document.getElementById('names');
   box.innerHTML=NAMES.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
   const setName=i=>{
     document.querySelectorAll('[data-name]').forEach(e=>e.textContent=NAMES[i]);
     box.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i===j));
-    try{localStorage.setItem('ashli-name',i)}catch(e){}
+    try{localStorage.setItem('ashli-name2',i)}catch(e){}
   };
   box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setName(+b.dataset.i)});
-  let start=0;try{start=+(localStorage.getItem('ashli-name')||0)}catch(e){}
+  let start=0;try{start=+(localStorage.getItem('ashli-name2')||0)}catch(e){}
   setName(NAMES[start]?start:0);
+
+  const cols=document.getElementById('cols');
+  const setCol=c=>{document.body.classList.toggle('per',c==='per');cols.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));try{localStorage.setItem('ashli-col',c)}catch(e){}};
+  cols.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCol(b.dataset.c)});
+  let col='one';try{col=localStorage.getItem('ashli-col')||'one'}catch(e){}
+  setCol(col);
 
   const toast=document.getElementById('toast');let tt;
   const say=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600)};
   const LN={IT:'Italian',ES:'Spanish',FR:'French',DE:'German'};
-  document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&LN[b.dataset.lang])say(LN[b.dataset.lang]+' version coming soon')});
+  document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&LN[b.dataset.lang])say(LN[b.dataset.lang]+' version coming at launch')});
   document.getElementById('bookLink').addEventListener('click',e=>{e.preventDefault();say('Booking page coming soon')});
 
   const ok=(f,m)=>document.getElementById(f).addEventListener('submit',e=>{e.preventDefault();const el=e.target.querySelector('input[type=email]');if(!el.value.includes('@')){el.focus();say('Please add an email address');return}document.getElementById(m).style.display='block'});
