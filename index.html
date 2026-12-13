@@ -33,9 +33,9 @@ header.bar .wrap{display:flex;align-items:center;gap:20px;min-height:58px}
 nav.main{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav.main a{flex:none;text-decoration:none;font-size:15px;padding:8px 10px;color:var(--soft)}
 nav.main a:hover,nav.main a:focus-visible{color:var(--ink)}
-.langs{display:flex;gap:2px}
-.langs button{background:none;border:0;color:var(--soft);font:500 13px "Instrument Sans",sans-serif;min-height:40px;min-width:36px;cursor:pointer;border-radius:6px}
-.langs button[aria-pressed=true]{color:var(--ink);background:var(--zone)}
+.langs{display:flex;margin-left:auto}.vh{position:absolute;left:-9999px}
+#lang{min-height:42px;padding:6px 12px;font:500 15px "Instrument Sans",sans-serif;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.trnote{font-size:13px;color:var(--red);margin-top:8px}
 @media(max-width:760px){nav.main{display:none}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20;max-width:90vw}
 .toast.on{opacity:1}
@@ -105,102 +105,100 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 </style>
 </head>
 <body>
-<div class="draft">Draft for Ashli to react to. <b>Red brackets</b> mark text she needs to write or confirm. Nothing on this page is sent or saved online yet.</div>
+<div class="draft" data-i18n="draft">Draft for Ashli to react to. <b>Red brackets</b> mark text she needs to write or confirm. Nothing on this page is sent or saved online yet.</div>
 
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top">My Image</a>
     <nav class="main" aria-label="Sections">
-      <a href="#week">This week</a><a href="#practice">The practice</a><a href="#ashli">Ashli</a><a href="#work">Photographs</a><a href="#books">Books and meditations</a><a href="#safety">Safety</a>
+      <a href="#week" data-i18n="nav_week">This week</a><a href="#practice" data-i18n="nav_practice">The practice</a><a href="#ashli" data-i18n="nav_ashli">Ashli</a><a href="#work" data-i18n="photos">Photographs</a><a href="#books" data-i18n="books">Books and meditations</a><a href="#safety" data-i18n="nav_safety">Safety</a>
     </nav>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" aria-pressed="true">EN</button><button type="button" aria-pressed="false">IT</button><button type="button" aria-pressed="false">ES</button><button type="button" aria-pressed="false">FR</button><button type="button" aria-pressed="false">DE</button>
-    </div>
+    <label class="langs"><span class="vh" data-i18n="l_lang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
   </div>
 </header>
 
 <main id="top">
 <section id="week" aria-labelledby="wh">
   <div class="wrap intro">
-    <p class="wk">This week's image · Week 1 · <span class="ph">date</span></p>
-    <h1 id="wh">Look first. The words come last.</h1>
-    <p class="lead">Each week, one new photograph by Ashli Sartorelli and a short practice in four steps: look, feel, snap, reflect. It takes a few minutes. Afterwards the photograph is yours to keep as a wallpaper.</p>
+    <p class="wk" data-i18n="wk">This week's image · Week 1 · <span class="ph">date</span></p>
+    <h1 id="wh" data-i18n="h1">Look first. The words come last.</h1>
+    <p class="lead" data-i18n="lead">Each week, one new photograph by Ashli Sartorelli and a short practice in four steps: look, feel, snap, reflect. It takes a few minutes. Afterwards the photograph is yours to keep as a wallpaper.</p>
   </div>
 
   <div class="look">
-    <img id="wimg" src="img/grass-skin.jpg" alt="Black and white photograph by Ashli Sartorelli: fine grass resting across the skin of a belly." width="1600" height="1067">
-    <p>Look at it for a while before you go on. There is no timer.</p>
+    <img id="wimg" data-i18n-alt="a_week" src="img/grass-skin.jpg" alt="Black and white photograph by Ashli Sartorelli: fine grass resting across the skin of a belly." width="1600" height="1067">
+    <p data-i18n="lookhint">Look at it for a while before you go on. There is no timer.</p>
   </div>
 
   <div class="wrap steps">
     <div class="step" data-s="1">
-      <div class="n">Look</div>
+      <div class="n" data-i18n="look">Look</div>
       <div>
-        <p class="say">Look at the image.</p>
+        <p class="say" data-i18n="s1">Look at the image.</p>
         <p class="note"><span class="ph">Ashli: your own words for the Look step this week</span></p>
-        <button class="go" type="button" data-next="2">I've looked</button>
+        <button class="go" type="button" data-next="2" data-i18n="looked">I've looked</button>
       </div>
     </div>
     <div class="step hidden" data-s="2">
-      <div class="n">Feel</div>
+      <div class="n" data-i18n="feel">Feel</div>
       <div>
-        <p class="say">Notice what it makes you feel in your body.</p>
-        <p class="note">You don't need words for it yet. If paying attention to your body doesn't feel right today, skip this step.</p>
-        <button class="go" type="button" data-next="3">Next</button>
+        <p class="say" data-i18n="s2">Notice what it makes you feel in your body.</p>
+        <p class="note" data-i18n="s2note">You don't need words for it yet. If paying attention to your body doesn't feel right today, skip this step.</p>
+        <button class="go" type="button" data-next="3" data-i18n="next">Next</button>
       </div>
     </div>
     <div class="step hidden" data-s="3">
-      <div class="n">Snap <small>if you like</small></div>
+      <div class="n" data-i18n="s3n">Snap <small>if you like</small></div>
       <div>
-        <p class="say">Take a photo of your own, if you like.</p>
-        <p class="note">It stays on your phone. This website never asks for it and never sees it.</p>
-        <button class="go" type="button" data-next="4">Next</button><button class="ghost" type="button" data-next="4">Skip</button>
+        <p class="say" data-i18n="s3">Take a photo of your own, if you like.</p>
+        <p class="note" data-i18n="s3note">It stays on your phone. This website never asks for it and never sees it.</p>
+        <button class="go" type="button" data-next="4" data-i18n="next">Next</button><button class="ghost" type="button" data-next="4" data-i18n="skip">Skip</button>
       </div>
     </div>
     <div class="step hidden" data-s="4">
-      <div class="n">Reflect</div>
+      <div class="n" data-i18n="reflect">Reflect</div>
       <div>
-        <p class="say">Choose one word for what you felt.</p>
+        <p class="say" data-i18n="s4">Choose one word for what you felt.</p>
         <form class="word" id="wf">
-          <label class="ph" for="w" style="position:absolute;left:-9999px">One word</label>
-          <input id="w" name="w" autocomplete="off" maxlength="40" placeholder="one word" aria-label="One word for what you felt" required>
-          <button class="go" type="submit">Keep this week's image</button>
+          <label class="ph" for="w" style="position:absolute;left:-9999px" data-i18n="oneword">One word</label>
+          <input id="w" name="w" data-i18n-placeholder="ph_word" autocomplete="off" maxlength="40" placeholder="one word" aria-label="One word for what you felt" data-i18n-aria-label="l_word" required>
+          <button class="go" type="submit" data-i18n="keep">Keep this week's image</button>
         </form>
-        <p class="note" style="margin-top:12px">Your word stays in this browser, on this device. It is never sent to Ashli or anyone else.</p>
+        <p class="note" style="margin-top:12px" data-i18n="s4note">Your word stays in this browser, on this device. It is never sent to Ashli or anyone else.</p>
       </div>
     </div>
 
     <div class="keep" id="keep" aria-live="polite">
       <figure>
-        <img id="prev" src="img/grass-skin.jpg" alt="This week's photograph, to keep as a wallpaper.">
+        <img id="prev" data-i18n-alt="a_prev" src="img/grass-skin.jpg" alt="This week's photograph, to keep as a wallpaper.">
         <p class="cap"><b><span class="ph">title</span></b> · <span class="ph">year, place</span><br><span class="ph">Ashli's one-line note about this photograph</span></p>
       </figure>
       <div>
-        <h3>Keep it for the week</h3>
-        <p>The image stays whole, on black, the way it was framed. Nothing is cropped.</p>
+        <h3 data-i18n="keeph">Keep it for the week</h3>
+        <p data-i18n="keepp">The image stays whole, on black, the way it was framed. Nothing is cropped.</p>
         <div class="dl">
-          <button class="go" type="button" data-wp="phone">Phone wallpaper</button>
-          <button class="go" type="button" data-wp="desk">Computer wallpaper</button>
+          <button class="go" type="button" data-wp="phone" data-i18n="wpphone">Phone wallpaper</button>
+          <button class="go" type="button" data-wp="desk" data-i18n="wpdesk">Computer wallpaper</button>
         </div>
         <p class="ok" id="dlmsg"></p>
         <div class="mine" id="mine">
-          <strong>Your words so far</strong>
+          <strong data-i18n="mineh">Your words so far</strong>
           <ul id="words"></ul>
-          <p class="note" style="font-size:13px;color:var(--soft);margin:10px 0 0">Only you can see these, on this device. <button class="ghost" type="button" id="clr" style="margin:0 0 0 6px;min-height:36px;padding:4px 12px">Clear</button></p>
+          <p class="note" style="font-size:13px;color:var(--soft);margin:10px 0 0"><span data-i18n="mineonly">Only you can see these, on this device.</span> <button class="ghost" type="button" id="clr" style="margin:0 0 0 6px;min-height:36px;padding:4px 12px" data-i18n="clear">Clear</button></p>
         </div>
       </div>
     </div>
 
     <div class="remind">
       <div>
-        <h3>A reminder when the new image is live</h3>
-        <p style="color:var(--soft)">One short email a week, in your language. Nothing else, and you can stop it any time.</p>
+        <h3 data-i18n="remh">A reminder when the new image is live</h3>
+        <p style="color:var(--soft)" data-i18n="remp">One short email a week, in your language. Nothing else, and you can stop it any time.</p>
       </div>
       <div>
         <form class="row" id="rf">
-          <input type="email" id="re" required placeholder="Email address" aria-label="Email address">
+          <input type="email" id="re" data-i18n-placeholder="ph_email" required placeholder="Email address" aria-label="Email address">
           <select aria-label="Language"><option>English</option><option>Italiano</option><option>Español</option><option>Français</option><option>Deutsch</option></select>
-          <button class="go" type="submit" style="margin-top:0">Remind me</button>
+          <button class="go" type="submit" style="margin-top:0" data-i18n="remind">Remind me</button>
         </form>
         <p class="ok" id="rmsg"></p>
       </div>
@@ -210,25 +208,26 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 
 <section class="band" id="practice">
   <div class="wrap">
-    <h2 class="claim">Feel it in the body, give it form in a photograph, then find the words.</h2>
-    <p style="font-size:19px">My Image helps people understand themselves through photography. It is therapeutic photography, not phototherapy: the photograph helps bring words to feelings that are hard to name.</p>
+    <h2 class="claim" data-i18n="claim">Feel it in the body, give it form in a photograph, then find the words.</h2>
+    <p style="font-size:19px" data-i18n="prac">My Image helps people understand themselves through photography. It is therapeutic photography, not phototherapy: the photograph helps bring words to feelings that are hard to name.</p>
     <div class="four">
-      <div><h3>Look</h3><p>An image comes first, before any question.</p></div>
-      <div><h3>Feel</h3><p>Notice what it does in your body.</p></div>
-      <div><h3>Snap</h3><p>Capture it in a photograph of your own.</p></div>
-      <div><h3>Reflect</h3><p>Then find the words, slowly.</p></div>
+      <div><h3 data-i18n="look">Look</h3><p data-i18n="f1">An image comes first, before any question.</p></div>
+      <div><h3 data-i18n="feel">Feel</h3><p data-i18n="f2">Notice what it does in your body.</p></div>
+      <div><h3 data-i18n="snap">Snap</h3><p data-i18n="f3">Capture it in a photograph of your own.</p></div>
+      <div><h3 data-i18n="reflect">Reflect</h3><p data-i18n="f4">Then find the words, slowly.</p></div>
     </div>
     <div class="two">
       <div>
-        <p>Ashli calls this moving "from image to embodiment". The practice is for people who want to know themselves more fully, including the parts that words alone have not reached yet: people who sense something they cannot quite name, and who are drawn to images.</p>
-        <blockquote class="serif" style="margin:0;font-size:21px;line-height:1.4;border-left:2px solid var(--ink);padding-left:18px">“We all already use therapeutic photography without realising it: every time we photograph something because it moved us, we are capturing a feeling we could not yet put into words. My work makes that everyday act conscious, so anyone can use the camera they already carry to understand themselves, while phototherapy stays the specialised work therapists do in sessions.”<footer style="font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--soft);margin-top:8px">Ashli Sartorelli</footer></blockquote>
+        <p data-i18n="p47">Ashli calls this moving "from image to embodiment". The practice is for people who want to know themselves more fully, including the parts that words alone have not reached yet: people who sense something they cannot quite name, and who are drawn to images.</p>
+        <blockquote class="serif" style="margin:0;font-size:21px;line-height:1.4;border-left:2px solid var(--ink);padding-left:18px"><span data-i18n="quote">“We all already use therapeutic photography without realising it: every time we photograph something because it moved us, we are capturing a feeling we could not yet put into words. My work makes that everyday act conscious, so anyone can use the camera they already carry to understand themselves, while phototherapy stays the specialised work therapists do in sessions.”</span><footer style="font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--soft);margin-top:8px">Ashli Sartorelli</footer></blockquote>
+        <p class="trnote" data-i18n="trnote" hidden></p>
       </div>
       <div>
         <ul class="isnt">
-          <li>It is not a diagnosis or a psychological test.</li>
-          <li>Nobody reads or interprets your photographs for you.</li>
-          <li>It is not a photography class, and there are no good or bad pictures.</li>
-          <li>The weekly practice is not therapy, and not an emergency service.</li>
+          <li data-i18n="i1">It is not a diagnosis or a psychological test.</li>
+          <li data-i18n="i2">Nobody reads or interprets your photographs for you.</li>
+          <li data-i18n="i3">It is not a photography class, and there are no good or bad pictures.</li>
+          <li data-i18n="i4">The weekly practice is not therapy, and not an emergency service.</li>
         </ul>
       </div>
     </div>
@@ -239,53 +238,54 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
   <div class="wrap two">
     <div>
       <h2>Ashli Sartorelli</h2>
-      <p>A Swiss accredited counsellor, a fine art portrait photographer and a meditation teacher. My Image brings the three together.</p>
-      <p>A photograph holds still what we felt for only a moment. When we look at it again, we see what we chose to frame, what we left out, and details we didn't notice at the time. The image becomes a quiet mirror: it shows us something about ourselves from a little distance, without judgement. That distance is what makes reflection possible. We return to the feeling in the body, and slowly the words arrive.</p>
-      <p>For me, photography is not about the perfect picture. It is a way of listening to ourselves.</p>
+      <p data-i18n="about1">A Swiss accredited counsellor, a fine art portrait photographer and a meditation teacher. My Image brings the three together.</p>
+      <p data-i18n="about2">A photograph holds still what we felt for only a moment. When we look at it again, we see what we chose to frame, what we left out, and details we didn't notice at the time. The image becomes a quiet mirror: it shows us something about ourselves from a little distance, without judgement. That distance is what makes reflection possible. We return to the feeling in the body, and slowly the words arrive.</p>
+      <p data-i18n="about3">For me, photography is not about the perfect picture. It is a way of listening to ourselves.</p>
+      <p class="trnote" data-i18n="trnote" hidden></p>
     </div>
     <ul class="facts">
-      <li>Swiss accredited MA in Counselling<span>Also BA in Psychology and BA in Photography</span></li>
-      <li>Fine art portrait photography<span>Exhibited in Lugano, Milan, Rome and London, 2021 to 2026 <span class="ph">venues</span></span></li>
-      <li>Certified yoga nidra instructor<span>Published teacher on Insight Timer, including a premium track</span></li>
-      <li>Darkroom photography workshop, summer 2022<span>Also the topic of her thesis <span class="ph">thesis title</span></span></li>
-      <li>Photography course for Ukrainian refugees</li>
-      <li>Health counsellor intern, TASIS, 2024 to 2025</li>
-      <li>University photographer and content producer, Webster University Geneva</li>
+      <li data-i18n="fa1">Swiss accredited MA in Counselling<span>Also BA in Psychology and BA in Photography</span></li>
+      <li data-i18n="fa2">Fine art portrait photography<span>Exhibited in Lugano, Milan, Rome and London, 2021 to 2026 <span class="ph">venues</span></span></li>
+      <li data-i18n="fa3">Certified yoga nidra instructor<span>Published teacher on Insight Timer, including a premium track</span></li>
+      <li data-i18n="fa4">Darkroom photography workshop, summer 2022<span>Also the topic of her thesis <span class="ph">thesis title</span></span></li>
+      <li data-i18n="fa5">Photography course for Ukrainian refugees</li>
+      <li data-i18n="fa6">Health counsellor intern, TASIS, 2024 to 2025</li>
+      <li data-i18n="fa7">University photographer and content producer, Webster University Geneva</li>
     </ul>
   </div>
 </section>
 
 <section class="band" id="work">
   <div class="wrap">
-    <h2>Photographs</h2>
-    <p style="color:var(--soft)">Each one shown whole, as it was framed.</p>
+    <h2 data-i18n="photos">Photographs</h2>
+    <p style="color:var(--soft)" data-i18n="photosp">Each one shown whole, as it was framed.</p>
     <div class="work">
-      <figure><img src="img/hand-grass.jpg" alt="A spray of dry grass hanging just above an open hand, on black." loading="lazy" width="1067" height="1600"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
-      <figure><img src="img/silhouette.jpg" alt="A woman in silhouette, head tilted back, against bright light." loading="lazy" width="682" height="1018"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
-      <figure><img src="img/hands-daisy.jpg" alt="Two hands reaching towards each other beside a daisy and a sprig of dried flowers." loading="lazy" width="847" height="581"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
-      <figure><img src="img/hands-clasped.jpg" alt="Two hands clasped tightly, fingers interlocked, on black." loading="lazy" width="1600" height="1032"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
+      <figure><img src="img/hand-grass.jpg" data-i18n-alt="a_w1" alt="A spray of dry grass hanging just above an open hand, on black." loading="lazy" width="1067" height="1600"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
+      <figure><img src="img/silhouette.jpg" data-i18n-alt="a_w2" alt="A woman in silhouette, head tilted back, against bright light." loading="lazy" width="682" height="1018"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
+      <figure><img src="img/hands-daisy.jpg" data-i18n-alt="a_w3" alt="Two hands reaching towards each other beside a daisy and a sprig of dried flowers." loading="lazy" width="847" height="581"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
+      <figure><img src="img/hands-clasped.jpg" data-i18n-alt="a_w4" alt="Two hands clasped tightly, fingers interlocked, on black." loading="lazy" width="1600" height="1032"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="band" id="books">
   <div class="wrap">
-    <h2>Books and meditations</h2>
-    <p>The same practice, on paper and in sound.</p>
+    <h2 data-i18n="books">Books and meditations</h2>
+    <p data-i18n="booksp">The same practice, on paper and in sound.</p>
     <div class="items">
-      <div><h3>Look Closer</h3><p>A series of books with peer-reviewed references. Kids: <a href="https://a.co/d/0j140ZPo" rel="noopener">out now on Amazon</a>. Teens: finished, coming <span class="ph">date</span>. Adults: next.</p></div>
-      <div><h3>Colour What You Feel</h3><p>Plus a photography colouring book. Coming soon.</p></div>
-      <div><h3>Meditations</h3><p>Yoga nidra and meditations that use vivid, multi-sensory images as a way into the body. <a href="https://insighttimer.com/imagomethods" rel="noopener">Listen on Insight Timer</a>.</p></div>
+      <div><h3>Look Closer</h3><p data-i18n="lc">A series of books with peer-reviewed references. Kids: <a href="https://a.co/d/0j140ZPo" rel="noopener">out now on Amazon</a>. Teens: finished, coming <span class="ph">date</span>. Adults: next.</p></div>
+      <div><h3>Colour What You Feel</h3><p data-i18n="cwf">Plus a photography colouring book. Coming soon.</p></div>
+      <div><h3 data-i18n="med">Meditations</h3><p data-i18n="medp">Yoga nidra and meditations that use vivid, multi-sensory images as a way into the body. <a href="https://insighttimer.com/imagomethods" rel="noopener">Listen on Insight Timer</a>.</p></div>
     </div>
     <div class="two" style="margin-top:48px" id="book">
       <div class="box">
-        <h3>Came here from a book?</h3>
-        <p style="margin:0">Welcome. This week's image above is the practice from the book, with a new photograph each week. <span class="ph">which page or exercise the QR code should open</span></p>
+        <h3 data-i18n="fromb">Came here from a book?</h3>
+        <p style="margin:0" data-i18n="frombp">Welcome. This week's image above is the practice from the book, with a new photograph each week. <span class="ph">which page or exercise the QR code should open</span></p>
       </div>
       <div class="box">
-        <h3>The My Image app</h3>
-        <p style="margin:0 0 6px">A private place for your own photographs and words. Join the waitlist to hear when it opens.</p>
-        <form class="row" id="af"><input type="email" required placeholder="Email address" aria-label="Email for the app waitlist"><button class="go" type="submit" style="margin-top:0">Join the waitlist</button></form>
+        <h3 data-i18n="app">The My Image app</h3>
+        <p style="margin:0 0 6px" data-i18n="appp">A private place for your own photographs and words. Join the waitlist to hear when it opens.</p>
+        <form class="row" id="af"><input type="email" required placeholder="Email address" data-i18n-placeholder="ph_email" aria-label="Email for the app waitlist"><button class="go" type="submit" style="margin-top:0" data-i18n="join">Join the waitlist</button></form>
         <p class="ok" id="amsg"></p>
       </div>
     </div>
@@ -294,36 +294,55 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 
 <section class="band" id="sessions">
   <div class="wrap">
-    <h2>Sessions with Ashli</h2>
-    <p>One-to-one sessions are not offered yet. Sign up for the weekly reminder to hear when they are.</p>
+    <h2 data-i18n="sess">Sessions with Ashli</h2>
+    <p data-i18n="sessp">One-to-one sessions are not offered yet. Sign up for the weekly reminder to hear when they are.</p>
   </div>
 </section>
 
 <section class="band" id="safety">
   <div class="wrap two">
     <div>
-      <h2>Privacy and safety</h2>
-      <p>Your word and your photographs stay on your own device. This site has no accounts and keeps no record of them. If you sign up for the reminder or the waitlist, your email address is used only for that, under Swiss data protection law and the EU GDPR. <span class="ph">link to full privacy policy</span></p>
+      <h2 data-i18n="priv">Privacy and safety</h2>
+      <p data-i18n="privp">Your word and your photographs stay on your own device. This site has no accounts and keeps no record of them. If you sign up for the reminder or the waitlist, your email address is used only for that, under Swiss data protection law and the EU GDPR. <span class="ph">link to full privacy policy</span></p>
     </div>
     <div class="crisis">
-      <p><strong>If you are in crisis</strong></p>
-      <p>My Image is not an emergency service. If you or someone near you is in danger, call now:</p>
-      <p>Emergency: 112 in Europe, 911 in the US</p>
-      <p>Switzerland: 143, Die Dargebotene Hand / La Main Tendue</p>
-      <p>United States: call or text 988</p>
+      <p data-i18n="crisis"><strong>If you are in crisis</strong></p>
+      <p data-i18n="crisisp">My Image is not an emergency service. If you or someone near you is in danger, call now:</p>
+      <p data-i18n="emerg">Emergency: 112 in Europe, 911 in the US</p>
+      <p data-i18n="ch">Switzerland: 143, Die Dargebotene Hand / La Main Tendue</p>
+      <p data-i18n="us">United States: call or text 988</p>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">My Image (working name) · Ashli Sartorelli · Therapeutic photography · Switzerland · <span class="ph">email, Instagram</span><br>Photographs © Ashli Sartorelli.</div>
+  <div class="wrap" data-i18n="foot">My Image (working name) · Ashli Sartorelli · Therapeutic photography · Switzerland · <span class="ph">email, Instagram</span><br>Photographs © Ashli Sartorelli.</div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="i18n.js"></script>
 <script>
 {
   document.documentElement.classList.add('js');
+  const LANGS=['en','it','es','fr','de'];
+  const orig=new Map();
+  document.querySelectorAll('[data-i18n]').forEach(e=>orig.set(e,e.innerHTML));
+  const ATTRS=['alt','placeholder','aria-label'];
+  ATTRS.forEach(a=>document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{e._o=e._o||{};e._o[a]=e.getAttribute(a)}));
+  const EN={js_week:'Week',js_dl:"If the download didn't start, press and hold (or right-click) the image on the left and save it.",js_dl2:'Press and hold (or right-click) the image on the left and save it.',js_rem:'Draft only: nothing is saved yet. Once it is live, you will get one email a week.',js_app:'Draft only: nothing is saved yet.'};
+  let lang='en';
+  const T=k=>(lang!=='en'&&window.I18N&&I18N[lang]&&I18N[lang][k])||EN[k]||k;
+  const setLang=l=>{
+    lang=LANGS.includes(l)?l:'en';
+    const d=(window.I18N&&I18N[lang])||{};
+    document.documentElement.lang=lang;
+    orig.forEach((html,e)=>{const k=e.dataset.i18n;if(k==='trnote'){e.hidden=lang==='en';e.innerHTML=d[k]||'';return}e.innerHTML=(lang!=='en'&&d[k])||html});
+    ATTRS.forEach(a=>document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{const k=e.getAttribute('data-i18n-'+a);e.setAttribute(a,(lang!=='en'&&d[k])||e._o[a])}));
+    $('#lang').value=lang;
+    try{localStorage.setItem('myimage.lang',lang)}catch(e){}
+    if(typeof renderWords==='function'&&$('#keep').classList.contains('on'))renderWords();
+  };
   const WEEK=1, KEY='myimage.words';
   const $=s=>document.querySelector(s);
   const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
@@ -332,7 +351,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const renderWords=()=>{
     const w=load(),ks=Object.keys(w).sort((a,b)=>a-b);
-    $('#words').innerHTML=ks.map(k=>`<li><small>Week ${esc(k)}</small>${esc(w[k])}</li>`).join('');
+    $('#words').innerHTML=ks.map(k=>`<li><small>${esc(T('js_week'))} ${esc(k)}</small>${esc(w[k])}</li>`).join('');
     $('#mine').style.display=ks.length?'':'none';
   };
   const show=n=>{const s=document.querySelector(`.step[data-s="${n}"]`);if(s){s.classList.remove('hidden');s.scrollIntoView({block:'center'});const f=s.querySelector('input,button');if(f)f.focus({preventScroll:true})}};
@@ -354,12 +373,14 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
     try{c.toBlob(bl=>{
       const u=URL.createObjectURL(bl);$('#prev').src=u;
       const a=document.createElement('a');a.href=u;a.download=`my-image-week-${WEEK}-${phone?'phone':'computer'}.jpg`;document.body.appendChild(a);a.click();a.remove();
-      $('#dlmsg').textContent='If the download didn\'t start, press and hold (or right-click) the image on the left and save it.';
-    },'image/jpeg',.92)}catch(err){$('#dlmsg').textContent='Press and hold (or right-click) the image on the left and save it.'}
+      $('#dlmsg').textContent=T('js_dl');
+    },'image/jpeg',.92)}catch(err){$('#dlmsg').textContent=T('js_dl2')}
   }));
-  $('#rf').addEventListener('submit',e=>{e.preventDefault();$('#rmsg').textContent='Draft only: nothing is saved yet. Once it is live, you will get one email a week.'});
-  $('#af').addEventListener('submit',e=>{e.preventDefault();$('#amsg').textContent='Draft only: nothing is saved yet.'});
-  document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{if(b.textContent!=='EN')toast('Translations come once Ashli approves the English text.')}));
+  $('#rf').addEventListener('submit',e=>{e.preventDefault();$('#rmsg').textContent=T('js_rem')});
+  $('#af').addEventListener('submit',e=>{e.preventDefault();$('#amsg').textContent=T('js_app')});
+  $('#lang').addEventListener('change',e=>setLang(e.target.value));
+  let saved=null;try{saved=localStorage.getItem('myimage.lang')}catch(e){}
+  setLang(saved||(navigator.language||'en').slice(0,2).toLowerCase());
 }
 </script>
 </body>
