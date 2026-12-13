@@ -28,9 +28,14 @@
   </div>
   <div class="wrap intro">
     <h1 id="wh" data-i18n="h1">Look first. The words come last.</h1>
+    <p class="lead" data-i18n="rhythm">A new photograph each week. Stay with it as long as you like.</p>
+    <p class="back" id="back" hidden></p>
   </div>
 
   <div class="wrap steps">
+    <div class="pg">
+    <aside class="still" aria-hidden="true"><img src="img/hands-clasped.jpg" alt=""></aside>
+    <div class="flow">
     <div class="step" data-s="1">
       <div class="n" data-i18n="n1">Notice it</div>
       <div>
@@ -43,6 +48,7 @@
       <div>
         <p class="say" data-i18n="s2">Where do you feel it?</p>
         <p class="note" data-i18n="s2note">No words yet. Skip this if it doesn't feel right today.</p>
+        <a class="again" href="#week" data-i18n="again">Look at the image again</a>
         <button class="go quiet" type="button" data-next="3" data-i18n="next">Next</button>
       </div>
     </div>
@@ -51,6 +57,7 @@
       <div>
         <p class="say" data-i18n="s3">Photograph something near you that holds the same feeling.</p>
         <p class="note" data-i18n="s3note">It stays on your phone.</p>
+        <a class="again" href="#week" data-i18n="again">Look at the image again</a>
         <button class="go quiet" type="button" data-next="4" data-i18n="next">Next</button><button class="ghost" type="button" data-next="4" data-i18n="skip">Skip</button>
       </div>
     </div>
@@ -64,7 +71,10 @@
           <button class="go" type="submit" data-i18n="keep">Keep this week's image</button>
         </form>
         <p class="note" style="margin-top:12px" data-i18n="s4note">It stays on this device. No one else sees it.</p>
+        <a class="again" href="#week" data-i18n="again">Look at the image again</a>
       </div>
+    </div>
+    </div>
     </div>
 
     <div class="keep" id="keep" aria-live="polite">
@@ -107,7 +117,13 @@
 
 <section class="band" id="practice">
   <div class="wrap">
-    <h2 class="claim" data-i18n="claim">From image to embodiment.</h2>
+    <h2 class="claim big" data-i18n="claim">From image to embodiment.</h2>
+    <ol class="path">
+      <li data-i18n="n1">Notice it</li>
+      <li data-i18n="n2">Feel it in the body</li>
+      <li data-i18n="n3">Give it form <small>if you like</small></li>
+      <li data-i18n="n4">Find the words</li>
+    </ol>
     <p style="font-size:19px" data-i18n="prac">Therapeutic Photography, not phototherapy. The photograph comes first. The words follow.</p>
     <div class="two" style="margin-top:40px">
       <div>
@@ -124,6 +140,18 @@
         </ul>
         <p style="margin-top:20px"><a href="research.html" data-i18n="resmore">The background and research behind the practice</a></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap">
+    <h2 data-i18n="alsoh">The same practice, elsewhere</h2>
+    <div class="items four-up">
+      <div><h3>Look Closer</h3><p data-i18n="al1">Ashli's book series: for kids now, for teens and adults next. <a href="books.html">Books and meditations</a></p></div>
+      <div><h3 data-i18n="med">Meditations</h3><p data-i18n="al2">Yoga nidra and meditations with vivid images, as a way into the body. <a href="https://insighttimer.com/imagomethods" rel="noopener">Listen on Insight Timer</a></p></div>
+      <div><h3 data-i18n="app">The My Image app</h3><p data-i18n="al3">A private place for your own photographs and words. <a href="books.html#book">Join the waitlist</a></p></div>
+      <div><h3>Ashli Sartorelli</h3><p data-i18n="al4">Her photographs, studies and exhibitions. <a href="about.html">About me</a></p></div>
     </div>
   </div>
 </section>

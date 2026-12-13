@@ -12,6 +12,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
   const ATTRS=['alt','placeholder','aria-label'];
   ATTRS.forEach(a=>document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{e._o=e._o||{};e._o[a]=e.getAttribute(a)}));
   const EN={js_week:'Week',js_dl:"If the download didn't start, press and hold (or right-click) the image on the left and save it.",js_dl2:'Press and hold (or right-click) the image on the left and save it.',js_rem:'Draft only: nothing is saved yet. Once it is live, you will get one email a week.',js_app:'Draft only: nothing is saved yet.',
+    js_soon:'soon',js_now:'this week',js_back:'Welcome back. Your word this week: “{w}”.',js_back2:'Welcome back. Last time your word was “{w}”. Here is a new image.',
     js_cf_ok:'Thank you. Your message has been sent, and Ashli will reply by email.',js_cf_err:'Sorry, the message could not be sent. Please try again later.',js_cf_off:'The contact form is not connected yet, so nothing was sent.',js_cf_req:'Please fill in your name, a valid email address and a message, and tick the box.'};
   let lang='en';
   const T=k=>(lang!=='en'&&window.I18N&&I18N[lang]&&I18N[lang][k])||EN[k]||k;
@@ -21,9 +22,21 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const renderWords=()=>{
     if(!$('#words'))return;
-    const w=load(),ks=Object.keys(w).sort((a,b)=>a-b);
-    $('#words').innerHTML=ks.map(k=>`<li><small>${esc(T('js_week'))} ${esc(k)}</small>${esc(w[k])}</li>`).join('');
+    const w=load(),ks=Object.keys(w).map(Number).sort((a,b)=>a-b);
+    const last=Math.max(WEEK,...ks)+2,li=[];
+    for(let k=1;k<=last;k++){
+      const wk=`<small>${esc(T('js_week'))} ${k}</small>`;
+      if(w[k])li.push(`<li>${wk}${esc(w[k])}</li>`);
+      else li.push(`<li class="soon">${wk}${esc(T(k===WEEK?'js_now':k>WEEK?'js_soon':'js_week')+(k<WEEK?' '+k:''))}</li>`);
+    }
+    $('#words').innerHTML=li.join('');
     $('#mine').style.display=ks.length?'':'none';
+  };
+  const renderBack=()=>{
+    const b=$('#back');if(!b)return;
+    const w=load(),past=Object.keys(w).map(Number).filter(k=>k<WEEK).sort((a,b)=>b-a);
+    const t=w[WEEK]?T('js_back').replace('{w}',w[WEEK]):past.length?T('js_back2').replace('{w}',w[past[0]]):'';
+    b.textContent=t;b.hidden=!t;
   };
   const setLang=l=>{
     lang=LANGS.includes(l)?l:'en';
@@ -34,19 +47,20 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     if($('#lang'))$('#lang').value=lang;
     try{localStorage.setItem('myimage.lang',lang)}catch(e){}
     if($('#keep')&&$('#keep').classList.contains('on'))renderWords();
+    renderBack();
   };
 
   // Weekly practice (home page only)
   if($('#wf')){
-    const show=n=>{const s=document.querySelector(`.step[data-s="${n}"]`);if(s){s.classList.remove('hidden');s.scrollIntoView({block:'center'});const f=s.querySelector('input,button');if(f)f.focus({preventScroll:true})}};
+    const show=n=>{const s=document.querySelector(`.step[data-s="${n}"]`);if(s){s.classList.remove('hidden');s.scrollIntoView({block:'center'});const f=s.querySelector('.say');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}};
     document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.next)));
-    const openKeep=()=>{$('#keep').classList.add('on');document.querySelectorAll('.step').forEach(s=>s.classList.remove('hidden'));renderWords()};
+    const openKeep=()=>{$('#keep').classList.add('on');$('.steps').classList.add('done');document.querySelectorAll('.step').forEach(s=>s.classList.remove('hidden'));renderWords()};
     $('#wf').addEventListener('submit',e=>{
       e.preventDefault();const v=$('#w').value.trim().split(/\s+/)[0];if(!v)return;
-      const w=load();w[WEEK]=v;save(w);openKeep();$('#keep').scrollIntoView({block:'start'});
+      const w=load();w[WEEK]=v;save(w);openKeep();renderBack();$('#keep').scrollIntoView({block:'start'});
     });
     if(load()[WEEK]){$('#w').value=load()[WEEK];openKeep()}
-    $('#clr').addEventListener('click',()=>{save({});renderWords()});
+    $('#clr').addEventListener('click',()=>{save({});renderWords();renderBack()});
     const img=$('#wimg');
     document.querySelectorAll('[data-wp]').forEach(b=>b.addEventListener('click',()=>{
       const phone=b.dataset.wp==='phone',W=phone?1179:2560,H=phone?2556:1440;

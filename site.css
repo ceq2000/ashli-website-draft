@@ -110,3 +110,31 @@ form.cf .consent input{min-height:auto;width:20px;height:20px;margin-top:2px;fle
 form.cf .hp{position:absolute;left:-9999px}
 .cf-note{font-size:14px;color:var(--soft)}
 @media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+
+/* v5: slower looking, the image stays present, an ongoing practice */
+.intro p.back{font-size:16px;color:var(--ink);margin:14px 0 0}
+.pg{display:block}
+.still{display:none}
+@media(min-width:980px){
+  .pg{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
+  .still{display:block;position:sticky;top:84px;background:var(--night);padding:16px;border-radius:4px}
+  .still img{width:100%;height:auto}
+  .again{display:none!important}
+}
+.again{display:inline-block;margin-top:14px;font-size:14px;color:var(--soft)}
+.step .say:focus{outline:none}
+@keyframes arrive{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+.step button.go,.step button.ghost{animation:arrive .9s ease 3.5s both}
+.steps.done .step button.go,.steps.done .step button.ghost{animation:none}
+.claim.big{font-size:clamp(52px,10vw,128px);line-height:.98;max-width:12ch;letter-spacing:-.02em;margin-bottom:28px}
+ol.path{list-style:none;counter-reset:p;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--sage)}
+ol.path li{counter-increment:p;padding:14px 16px 0 0;font-family:Newsreader,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.2}
+ol.path li::before{content:counter(p);display:block;font:500 13px "Instrument Sans",sans-serif;color:var(--soft);margin-bottom:6px}
+ol.path li small{display:block;font:400 13px "Instrument Sans",sans-serif;color:var(--soft);margin-top:4px}
+.items.four-up{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mine ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.mine li{border-top:1.5px solid var(--sage);padding-top:8px}
+.mine li small{display:block;margin:0 0 2px}
+.mine li.soon{color:var(--soft);font-size:16px;font-family:"Instrument Sans",sans-serif;border-top-color:var(--line)}
+@media(max-width:820px){ol.path,.items.four-up{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}ol.path li{padding-bottom:14px}}
+@media(max-width:420px){.items.four-up{grid-template-columns:minmax(0,1fr)}}
