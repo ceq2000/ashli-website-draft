@@ -97,6 +97,10 @@ section.band{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
 .items div{border-top:1.5px solid var(--ink);padding-top:14px}
 .items p{font-size:15px;color:var(--soft);margin:6px 0 0}
+.refs{list-style:none;padding:0;margin:16px 0 0}
+.refs li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5;padding-left:1.5em;text-indent:-1.5em}
+.refs a{overflow-wrap:anywhere}
+.more{font-size:15px;margin:18px 0 0}
 .box{background:var(--zone);padding:22px 24px;border-radius:4px}
 .crisis{border-left:3px solid var(--red);padding:16px 20px;background:var(--zone)}
 .crisis p{margin:4px 0}
@@ -110,7 +114,7 @@ body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--sof
   <div class="wrap">
     <a class="mark" href="#top">My Image</a>
     <nav class="main" aria-label="Sections">
-      <a href="#week" data-i18n="nav_week">This week</a><a href="#practice" data-i18n="nav_practice">The practice</a><a href="#ashli" data-i18n="nav_ashli">Ashli</a><a href="#work" data-i18n="photos">Photographs</a><a href="#books" data-i18n="books">Books and meditations</a><a href="#safety" data-i18n="nav_safety">Safety</a>
+      <a href="#week" data-i18n="nav_week">This week</a><a href="#practice" data-i18n="nav_practice">The practice</a><a href="#ashli" data-i18n="nav_ashli">Ashli</a><a href="#work" data-i18n="photos">Photographs</a><a href="#books" data-i18n="books">Books and meditations</a><a href="#research" data-i18n="nav_research">Research</a><a href="#safety" data-i18n="nav_safety">Safety</a>
     </nav>
     <label class="langs"><span class="vh" data-i18n="l_lang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
   </div>
@@ -175,6 +179,7 @@ body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--sof
           <button class="go" type="button" data-wp="desk" data-i18n="wpdesk">Computer wallpaper</button>
         </div>
         <p class="ok" id="dlmsg"></p>
+        <p class="more" data-i18n="keepapp">There is more to discover in the My Image app, a private place for your own photographs and words. <a href="#book">Join the waitlist</a>.</p>
         <div class="mine" id="mine">
           <strong data-i18n="mineh">Your words so far</strong>
           <ul id="words"></ul>
@@ -217,6 +222,7 @@ body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--sof
           <li data-i18n="i3">It is not a photography class, and there are no good or bad pictures.</li>
           <li data-i18n="i4">The weekly practice is not therapy, and not an emergency service.</li>
         </ul>
+        <p style="margin-top:20px"><a href="#research" data-i18n="resmore">The background and research behind the practice</a></p>
       </div>
     </div>
   </div>
@@ -278,6 +284,30 @@ body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--sof
         <form class="row" id="af"><input type="email" required placeholder="Email address" data-i18n-placeholder="ph_email" aria-label="Email for the app waitlist"><button class="go" type="submit" style="margin-top:0" data-i18n="join">Join the waitlist</button></form>
         <p class="ok" id="amsg"></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="resh">Background and research</h2>
+      <p data-i18n="p47">Ashli calls this moving "from image to embodiment". The practice is for people who want to know themselves more fully, including the parts that words alone have not reached yet: people who sense something they cannot quite name, and who are drawn to images.</p>
+      <h3 style="margin-top:32px" data-i18n="thh">Her thesis</h3>
+      <p data-i18n="thp">In her 2022 psychology thesis at Webster University Geneva, <i>Darkroom Photography and Photo Development Through an Art Therapy Perspective</i>, Ashli asked whether darkroom photography can work in a way similar to art therapy. She ran a four-class darkroom course for Ukrainian refugees and asked the participants to fill in a short survey at the end. Asked how they felt holding the negatives they had shot and developed, six of the seven who answered chose "happy" and one chose "proud".</p>
+      <p data-i18n="thp2" style="color:var(--soft)">It was a small first study: a starting point, not proof.</p>
+    </div>
+    <div>
+      <h3 data-i18n="refh">Selected references</h3>
+      <p class="note" style="color:var(--soft);font-size:14px" data-i18n="refnote">From the reference list of her thesis. The Look Closer books carry their own peer-reviewed references.</p>
+      <ul class="refs">
+        <li>Gussak, D. E., &amp; Rosal, M. L. (Eds.). (2016). <i>The Wiley handbook of art therapy</i>. Wiley.</li>
+        <li>Kurtz, J. L., &amp; Lyubomirsky, S. (2013). Happiness promotion: Using mindful photography to increase positive emotion and appreciation. In <i>Activities for teaching positive psychology: A guide for instructors</i> (pp. 133–136). American Psychological Association. <a href="https://doi.org/10.1037/14042-021" rel="noopener">doi.org/10.1037/14042-021</a></li>
+        <li>Malchiodi, C. A. (2003). <i>Handbook of art therapy</i>. The Guilford Press.</li>
+        <li>Naumburg, M. (1966). <i>Dynamically oriented art therapy: Its principles and practice</i>. Grune &amp; Stratton.</li>
+        <li>Quaglietti, S. (2018). Using photography to explore recovery themes with veterans. <i>Journal of Creativity in Mental Health, 13</i>(2), 220–230. <a href="https://doi.org/10.1080/15401383.2018.1425174" rel="noopener">doi.org/10.1080/15401383.2018.1425174</a></li>
+        <li>Weiser, J. (1999). <i>PhotoTherapy techniques: Exploring the secrets of personal snapshots and family albums</i>. Routledge.</li>
+      </ul>
     </div>
   </div>
 </section>
