@@ -41,22 +41,23 @@ nav.main a:hover,nav.main a:focus-visible{color:var(--ink)}
 .toast.on{opacity:1}
 
 /* this week */
-.intro{padding-top:clamp(36px,6vw,72px);padding-bottom:28px}
+.intro{padding-top:clamp(40px,7vw,88px);padding-bottom:8px}
 .intro p.lead{font-size:19px;color:var(--soft);margin:0}
 .wk{font-size:14px;color:var(--soft);margin:0 0 10px}
-.look{background:#000;color:#eee;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,4vw,48px)}
-.look img{max-height:78vh;width:auto;max-width:100%}
-.look p{color:#9a9a9a;font-size:15px;margin:22px auto 0;text-align:center}
+.look{background:#000;color:#eee;min-height:calc(100svh - 59px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,4vw,48px)}
+.look img{max-height:calc(100svh - 150px);width:auto;max-width:100%}
+.look .wk{color:#8a8a8a;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px;text-align:center}
 .steps{padding-top:clamp(36px,6vw,64px);padding-bottom:clamp(36px,6vw,64px)}
 #prev{max-height:70vh;width:auto;margin:0 auto}
-.step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
-.step .n{font-family:Newsreader,serif;font-size:32px;line-height:1}
+.step{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.step .n{font-family:"Instrument Sans",sans-serif;font-size:14px;color:var(--soft);line-height:1.4;padding-top:10px}
 .step .n small{display:block;font-family:"Instrument Sans",sans-serif;font-size:13px;color:var(--soft);margin-top:8px}
 .step p.say{font-family:Newsreader,serif;font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 10px}
 .step p.note{color:var(--soft);font-size:15px;margin:0}
 .step.wait{opacity:.28}
 .js .step.hidden{display:none}
 button.go,a.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--red);background:var(--red);color:#fff;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;text-decoration:none;margin-top:16px}
+button.go.quiet{background:none;color:var(--ink);border-color:var(--ink)}
 button.ghost{border:1.5px solid var(--line);background:none;color:var(--ink);min-height:44px;padding:8px 16px;border-radius:999px;font:500 14px "Instrument Sans",sans-serif;cursor:pointer;margin:16px 0 0 8px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .word{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:6px}
@@ -99,14 +100,12 @@ section.band{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
 .box{background:var(--zone);padding:22px 24px;border-radius:4px}
 .crisis{border-left:3px solid var(--red);padding:16px 20px;background:var(--zone)}
 .crisis p{margin:4px 0}
-footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 @media(max-width:820px){.step{grid-template-columns:minmax(0,1fr);gap:8px}.keep.on,.remind,.two{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.items{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.four{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div class="draft" data-i18n="draft">Draft for Ashli to react to. <b>Red brackets</b> mark text she needs to write or confirm. Nothing on this page is sent or saved online yet.</div>
-
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top">My Image</a>
@@ -119,59 +118,54 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 
 <main id="top">
 <section id="week" aria-labelledby="wh">
-  <div class="wrap intro">
-    <p class="wk" data-i18n="wk">This week's image · Week 1 · <span class="ph">date</span></p>
-    <h1 id="wh" data-i18n="h1">Look first. The words come last.</h1>
-    <p class="lead" data-i18n="lead">Each week, one new photograph by Ashli Sartorelli and a short practice in four steps: look, feel, snap, reflect. It takes a few minutes. Afterwards the photograph is yours to keep as a wallpaper.</p>
-  </div>
-
   <div class="look">
+    <p class="wk" data-i18n="wk">Week 1</p>
     <img id="wimg" data-i18n-alt="a_week" src="img/hands-clasped.jpg" alt="Black and white photograph by Ashli Sartorelli: two hands clasped tightly, fingers interlocked, on black." width="1600" height="1032">
-    <p data-i18n="lookhint">Look at it for a while before you go on. There is no timer.</p>
+  </div>
+  <div class="wrap intro">
+    <h1 id="wh" data-i18n="h1">Look first. The words come last.</h1>
   </div>
 
   <div class="wrap steps">
     <div class="step" data-s="1">
-      <div class="n" data-i18n="look">Look</div>
+      <div class="n" data-i18n="n1">Notice it</div>
       <div>
-        <p class="say" data-i18n="s1">Look at the image.</p>
-        <p class="note" data-i18n="looknote">What are these hands doing, or about to do?</p>
-        <button class="go" type="button" data-next="2" data-i18n="looked">I've looked</button>
+        <p class="say" data-i18n="looknote">What are these hands doing, or about to do?</p>
+        <button class="go quiet" type="button" data-next="2" data-i18n="next">Next</button>
       </div>
     </div>
     <div class="step hidden" data-s="2">
-      <div class="n" data-i18n="feel">Feel</div>
+      <div class="n" data-i18n="n2">Feel it in the body</div>
       <div>
-        <p class="say" data-i18n="s2">Notice what it makes you feel in your body.</p>
-        <p class="note" data-i18n="s2note">You don't need words for it yet. If paying attention to your body doesn't feel right today, skip this step.</p>
-        <button class="go" type="button" data-next="3" data-i18n="next">Next</button>
+        <p class="say" data-i18n="s2">Where do you feel it?</p>
+        <p class="note" data-i18n="s2note">No words yet. Skip this if it doesn't feel right today.</p>
+        <button class="go quiet" type="button" data-next="3" data-i18n="next">Next</button>
       </div>
     </div>
     <div class="step hidden" data-s="3">
-      <div class="n" data-i18n="s3n">Snap <small>if you like</small></div>
+      <div class="n" data-i18n="n3">Give it form <small>if you like</small></div>
       <div>
-        <p class="say" data-i18n="s3">Take a photo of your own, if you like.</p>
-        <p class="note" data-i18n="s3note">It stays on your phone. This website never asks for it and never sees it.</p>
-        <button class="go" type="button" data-next="4" data-i18n="next">Next</button><button class="ghost" type="button" data-next="4" data-i18n="skip">Skip</button>
+        <p class="say" data-i18n="s3">Photograph something near you that holds the same feeling.</p>
+        <p class="note" data-i18n="s3note">It stays on your phone.</p>
+        <button class="go quiet" type="button" data-next="4" data-i18n="next">Next</button><button class="ghost" type="button" data-next="4" data-i18n="skip">Skip</button>
       </div>
     </div>
     <div class="step hidden" data-s="4">
-      <div class="n" data-i18n="reflect">Reflect</div>
+      <div class="n" data-i18n="n4">Find the words</div>
       <div>
-        <p class="say" data-i18n="s4">Choose one word for what you felt.</p>
+        <p class="say" data-i18n="s4">One word.</p>
         <form class="word" id="wf">
           <label class="ph" for="w" style="position:absolute;left:-9999px" data-i18n="oneword">One word</label>
           <input id="w" name="w" data-i18n-placeholder="ph_word" autocomplete="off" maxlength="40" placeholder="one word" aria-label="One word for what you felt" data-i18n-aria-label="l_word" required>
           <button class="go" type="submit" data-i18n="keep">Keep this week's image</button>
         </form>
-        <p class="note" style="margin-top:12px" data-i18n="s4note">Your word stays in this browser, on this device. It is never sent to Ashli or anyone else.</p>
+        <p class="note" style="margin-top:12px" data-i18n="s4note">It stays on this device. No one else sees it.</p>
       </div>
     </div>
 
     <div class="keep" id="keep" aria-live="polite">
       <figure>
         <img id="prev" data-i18n-alt="a_prev" src="img/hands-clasped.jpg" alt="This week's photograph, to keep as a wallpaper.">
-        <p class="cap"><b><span class="ph">title</span></b> · <span class="ph">year, place</span><br><span class="ph">Ashli's one-line note about this photograph</span></p>
       </figure>
       <div>
         <h3 data-i18n="keeph">Keep it for the week</h3>
@@ -208,21 +202,15 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 
 <section class="band" id="practice">
   <div class="wrap">
-    <h2 class="claim" data-i18n="claim">Images bring us the words.</h2>
-    <p style="font-size:19px" data-i18n="prac">My Image helps people understand themselves through photography. It is Therapeutic Photography, not phototherapy: the photograph helps bring words to feelings that are hard to name.</p>
-    <div class="four">
-      <div><h3 data-i18n="look">Look</h3><p data-i18n="f1">An image comes first, before any question.</p></div>
-      <div><h3 data-i18n="feel">Feel</h3><p data-i18n="f2">Notice what it does in your body.</p></div>
-      <div><h3 data-i18n="snap">Snap</h3><p data-i18n="f3">Capture it in a photograph of your own.</p></div>
-      <div><h3 data-i18n="reflect">Reflect</h3><p data-i18n="f4">Then find the words, slowly.</p></div>
-    </div>
-    <div class="two">
+    <h2 class="claim" data-i18n="claim">From image to embodiment.</h2>
+    <p style="font-size:19px" data-i18n="prac">Therapeutic Photography, not phototherapy. The photograph comes first. The words follow.</p>
+    <div class="two" style="margin-top:40px">
       <div>
-        <p data-i18n="p47">Ashli calls this moving "from image to embodiment". The practice is for people who want to know themselves more fully, including the parts that words alone have not reached yet: people who sense something they cannot quite name, and who are drawn to images.</p>
-        <blockquote class="serif" style="margin:0;font-size:21px;line-height:1.4;border-left:2px solid var(--ink);padding-left:18px"><span data-i18n="quote">“We all already use Therapeutic Photography without realising it: every time we photograph something because it moved us, we are capturing a feeling we could not yet put into words. My work makes that everyday act conscious, so anyone can use the camera they already carry to understand themselves, while phototherapy stays the specialised work therapists do in sessions.”</span><footer style="font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--soft);margin-top:8px">Ashli Sartorelli</footer></blockquote>
+        <blockquote class="serif" style="margin:0;font-size:21px;line-height:1.4;border-left:2px solid var(--ink);padding-left:18px"><span data-i18n="quote">“We all already use Therapeutic Photography without realising it: every time we photograph something because it moved us, we are capturing a feeling we could not yet put into words.”</span><footer style="font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--soft);margin-top:8px">Ashli Sartorelli</footer></blockquote>
         <p class="trnote" data-i18n="trnote" hidden></p>
       </div>
       <div>
+        <h3 data-i18n="isnth">What it is not</h3>
         <ul class="isnt">
           <li data-i18n="i1">It is not a diagnosis or a psychological test.</li>
           <li data-i18n="i2">Nobody reads or interprets your photographs for you.</li>
@@ -262,10 +250,10 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
     <h2 data-i18n="photos">Photographs</h2>
     <p style="color:var(--soft)" data-i18n="photosp">Each one shown whole, as it was framed.</p>
     <div class="work">
-      <figure><img src="img/hand-grass.jpg" data-i18n-alt="a_w1" alt="A spray of dry grass hanging just above an open hand, on black." loading="lazy" width="1067" height="1600"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
-      <figure><img src="img/silhouette.jpg" data-i18n-alt="a_w2" alt="A woman in silhouette, head tilted back, against bright light." loading="lazy" width="682" height="1018"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
-      <figure><img src="img/hands-daisy.jpg" data-i18n-alt="a_w3" alt="Two hands reaching towards each other beside a daisy and a sprig of dried flowers." loading="lazy" width="847" height="581"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
-      <figure><img src="img/grass-skin.jpg" data-i18n-alt="a_w4" alt="Fine grass resting across the skin of a belly, in black and white." loading="lazy" width="1600" height="1067"><figcaption><span class="ph">title, year, place</span></figcaption></figure>
+      <figure><img src="img/hand-grass.jpg" data-i18n-alt="a_w1" alt="A spray of dry grass hanging just above an open hand, on black." loading="lazy" width="1067" height="1600"></figure>
+      <figure><img src="img/silhouette.jpg" data-i18n-alt="a_w2" alt="A woman in silhouette, head tilted back, against bright light." loading="lazy" width="682" height="1018"></figure>
+      <figure><img src="img/hands-daisy.jpg" data-i18n-alt="a_w3" alt="Two hands reaching towards each other beside a daisy and a sprig of dried flowers." loading="lazy" width="847" height="581"></figure>
+      <figure><img src="img/grass-skin.jpg" data-i18n-alt="a_w4" alt="Fine grass resting across the skin of a belly, in black and white." loading="lazy" width="1600" height="1067"></figure>
     </div>
   </div>
 </section>
@@ -282,7 +270,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
     <div class="two" style="margin-top:48px" id="book">
       <div class="box">
         <h3 data-i18n="fromb">Came here from a book?</h3>
-        <p style="margin:0" data-i18n="frombp">Welcome. This week's image above is the practice from the book, with a new photograph each week. <span class="ph">which page or exercise the QR code should open</span></p>
+        <p style="margin:0" data-i18n="frombp">Welcome. This week's image above is the practice from the book, with a new photograph each week.</p>
       </div>
       <div class="box">
         <h3 data-i18n="app">The My Image app</h3>
@@ -305,7 +293,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
   <div class="wrap two">
     <div>
       <h2 data-i18n="priv">Privacy and safety</h2>
-      <p data-i18n="privp">Your word and your photographs stay on your own device. This site has no accounts and keeps no record of them. If you sign up for the reminder or the waitlist, your email address is used only for that, under Swiss data protection law and the EU GDPR. <span class="ph">link to full privacy policy</span></p>
+      <p data-i18n="privp">Your word and your photographs stay on your own device. This site has no accounts and keeps no record of them. If you sign up for the reminder or the waitlist, your email address is used only for that, under Swiss data protection law and the EU GDPR.</p>
     </div>
     <div class="crisis">
       <p data-i18n="crisis"><strong>If you are in crisis</strong></p>
@@ -319,7 +307,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 </main>
 
 <footer>
-  <div class="wrap" data-i18n="foot">My Image · Ashli Sartorelli · Therapeutic Photography · Switzerland · <span class="ph">email, Instagram</span><br>Photographs © Ashli Sartorelli.</div>
+  <div class="wrap" data-i18n="foot">My Image · Ashli Sartorelli · Therapeutic Photography · Switzerland<br>Photographs © Ashli Sartorelli.</div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
