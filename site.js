@@ -1,6 +1,8 @@
 // My Image: shared script for every page (language, weekly practice, forms).
-// Contact form: set FORMSPREE_ID to the form ID from formspree.io (e.g. 'xyzabcd').
-const FORMSPREE_ID = '';
+// Contact form: messages go to the Supabase project "My Image (Ashli)" in Zurich (eu-central-2).
+// The publishable key is meant to be public; row level security only lets visitors insert, never read.
+const SUPABASE_URL = 'https://nyrvakurkldvecfixeel.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
 {
   document.documentElement.classList.add('js');
   const LANGS=['en','it','es','fr','de'];
@@ -62,7 +64,7 @@ const FORMSPREE_ID = '';
   if($('#rf'))$('#rf').addEventListener('submit',e=>{e.preventDefault();$('#rmsg').textContent=T('js_rem')});
   if($('#af'))$('#af').addEventListener('submit',e=>{e.preventDefault();$('#amsg').textContent=T('js_app')});
 
-  // Contact form (contact page only). Sends to Formspree once FORMSPREE_ID is set.
+  // Contact form (contact page only). Inserts one row into contact_messages.
   const cf=$('#cf');
   if(cf){
     cf.addEventListener('submit',async e=>{
@@ -70,10 +72,11 @@ const FORMSPREE_ID = '';
       const msg=$('#cfmsg'),btn=cf.querySelector('button[type=submit]');
       if(!cf.checkValidity()){msg.textContent=T('js_cf_req');return}
       if(cf._gotcha.value)return; // spam trap
-      if(!FORMSPREE_ID){msg.textContent=T('js_cf_off');return}
       btn.disabled=true;
       try{
-        const r=await fetch('https://formspree.io/f/'+encodeURIComponent(FORMSPREE_ID),{method:'POST',headers:{Accept:'application/json'},body:new FormData(cf)});
+        const r=await fetch(SUPABASE_URL+'/rest/v1/contact_messages',{method:'POST',
+          headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+          body:JSON.stringify({name:cf.name.value.trim(),email:cf.email.value.trim(),message:cf.message.value.trim(),lang,consent:cf.consent.checked})});
         if(r.ok){cf.reset();msg.textContent=T('js_cf_ok')}else msg.textContent=T('js_cf_err');
       }catch(err){msg.textContent=T('js_cf_err')}
       btn.disabled=false;
