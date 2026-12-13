@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;/* Stone and sage (light) + Night practice (dark), from Ashli's palettes; see brand/style-guide.md */--bg:light-dark(#F4F3EF,#151C20);--ink:light-dark(#242623,#ECEBE6);--soft:light-dark(#5E605A,#9AA19C);--line:light-dark(#D9D6CC,#2E3A40);--zone:light-dark(#E4E2DA,#1F2A2F);--accent:light-dark(#9C6B4E,#E3B58F);--accent-ink:light-dark(#875A40,#E3B58F);--on-accent:light-dark(#FFFFFF,#151C20);--sage:light-dark(#5F6F5A,#6F8F8C);--night:#151C20}
+:root{color-scheme:light dark;/* Stone and sage (light) + warm charcoal (dark, adjusted for Ashli), from Ashli's palettes; see brand/style-guide.md */--bg:light-dark(#F4F3EF,#141413);--ink:light-dark(#242623,#ECEBE6);--soft:light-dark(#5E605A,#A3A09A);--line:light-dark(#D9D6CC,#33312E);--zone:light-dark(#E4E2DA,#1F1E1C);--accent:light-dark(#9C6B4E,#E3B58F);--accent-ink:light-dark(#875A40,#E3B58F);--on-accent:light-dark(#FFFFFF,#141413);--sage:light-dark(#5F6F5A,#8A9683);--night:#111110}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -35,7 +35,7 @@ nav.main a:hover,nav.main a:focus-visible{color:var(--ink)}
 .wk{font-size:14px;color:var(--soft);margin:0 0 10px}
 .look{background:var(--night);color:#ECEBE6;min-height:calc(100svh - 59px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,4vw,48px)}
 .look img{max-height:calc(100svh - 150px);width:auto;max-width:100%}
-.look .wk{color:#9AA19C;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px;text-align:center}
+.look .wk{color:#A3A09A;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px;text-align:center}
 .steps{padding-top:clamp(36px,6vw,64px);padding-bottom:clamp(36px,6vw,64px)}
 #prev{max-height:70vh;width:auto;margin:0 auto}
 .step{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
