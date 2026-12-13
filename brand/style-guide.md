@@ -22,12 +22,12 @@ This is her Option 3 ("Black, burgundy and bright turquoise") without the turquo
 | Secondary text | `#5C5A57` | captions, notes |
 | Line | `#DAD6D0` | dividers only |
 | Burgundy | `#7B1E2B` | button fill with white text, links, thin rules, focus ring |
-| Black | `#0F0F0F` | behind the weekly photo, in both modes |
+| Black | `#000000` | behind the weekly photo, in both modes. Pure black, the same as the black in her photos, so the frame never looks grey next to them |
 
 ### Dark mode
 | Role | Hex | Use |
 |---|---|---|
-| Black | `#0F0F0F` | page background |
+| Black | `#000000` | page background |
 | Surface | `#1E1E1E` | boxes, panels, cards |
 | Soft white | `#F4F2EF` | text, logo, icons |
 | Secondary text | `#A8A5A0` | captions, notes |
@@ -44,9 +44,9 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 | Secondary text on soft white | 6.2 | yes |
 | White on burgundy (button) | 10.2 | yes |
 | Burgundy links on soft white | 9.1 | yes |
-| Soft white on black | 17.2 | yes |
-| Secondary text on black | 7.8 | yes |
-| Burgundy as text on black | 1.9 | **no**, so use rose `#D4848F` (6.8) |
+| Soft white on black | 18.8 | yes |
+| Secondary text on black | 8.6 | yes |
+| Burgundy as text on black | 2.1 | **no**, so use rose `#D4848F` (7.5) |
 | Turquoise on soft white | 1.5 | **no**, not used |
 
 ## 4. Type
