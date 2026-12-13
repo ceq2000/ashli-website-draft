@@ -7,13 +7,13 @@
 <meta name="robots" content="noindex, nofollow">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#121212,#ececec);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e2e2e2,#2c2c2c);--zone:light-dark(#f4f4f4,#191919);--red:light-dark(#c8372d,#ff6b5e)}
+:root{color-scheme:light dark;/* Stone and sage (light) + Night practice (dark), from Ashli's palettes; see brand/style-guide.md */--bg:light-dark(#F4F3EF,#151C20);--ink:light-dark(#242623,#ECEBE6);--soft:light-dark(#5E605A,#9AA19C);--line:light-dark(#D9D6CC,#2E3A40);--zone:light-dark(#E4E2DA,#1F2A2F);--accent:light-dark(#9C6B4E,#E3B58F);--accent-ink:light-dark(#875A40,#E3B58F);--on-accent:light-dark(#FFFFFF,#151C20);--sage:light-dark(#5F6F5A,#6F8F8C);--night:#151C20}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:760px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
 .draft{background:var(--zone);font-size:14px;color:var(--soft);padding:12px 16px;text-align:center}
-.draft b{color:var(--red);font-weight:600}
+.draft b{color:var(--accent-ink);font-weight:600}
 header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .mark{font-family:Newsreader,Georgia,serif;font-size:24px;text-decoration:none}
@@ -22,17 +22,17 @@ h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em
 h1{font-size:clamp(38px,6vw,56px);line-height:1.05;margin:48px 0 8px}
 h2{font-size:26px;line-height:1.2;margin:40px 0 10px}
 .when{color:var(--soft);font-size:14px;margin:0 0 24px}
-.trn{border-left:3px solid var(--red);padding:8px 14px;color:var(--soft);font-size:14px;margin:0 0 24px}
+.trn{border-left:3px solid var(--accent);padding:8px 14px;color:var(--soft);font-size:14px;margin:0 0 24px}
 .short{background:var(--zone);border-radius:12px;padding:6px 22px 10px}
 .short li{margin:6px 0}
-.ph{color:var(--red);font-weight:500}
+.ph{color:var(--accent-ink);font-weight:500}
 code{font-size:.9em;background:var(--zone);padding:1px 6px;border-radius:4px}
 article[hidden]{display:none}
 footer{margin-top:60px;padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 </style>
 </head>
 <body>
-<p class="draft" id="banner"><b>Draft.</b> This privacy policy has not yet been reviewed by a lawyer. It must be checked by a Swiss or EU data protection lawyer before the site launches. Text in <span class="ph">[red brackets]</span> still needs to be filled in.</p>
+<p class="draft" id="banner"><b>Draft.</b> This privacy policy has not yet been reviewed by a lawyer. It must be checked by a Swiss or EU data protection lawyer before the site launches. Text in <span class="ph">[brackets]</span> still needs to be filled in.</p>
 <header>
   <div class="wrap">
     <a class="mark" href="index.html">My Image</a>
@@ -440,11 +440,11 @@ footer{margin-top:60px;padding:30px 0 60px;border-top:1px solid var(--line);colo
 <script>
 {
   const BANNER={
-    en:'<b>Draft.</b> This privacy policy has not yet been reviewed by a lawyer. It must be checked by a Swiss or EU data protection lawyer before the site launches. Text in <span class="ph">[red brackets]</span> still needs to be filled in.',
-    it:'<b>Bozza.</b> Questa informativa non è ancora stata rivista da un avvocato. Deve essere controllata da un avvocato svizzero o dell\'UE esperto di protezione dei dati prima del lancio. I testi tra <span class="ph">[parentesi rosse]</span> sono ancora da completare.',
-    es:'<b>Borrador.</b> Esta política aún no la ha revisado un abogado. Debe revisarla un abogado suizo o de la UE especializado en protección de datos antes del lanzamiento. Los textos entre <span class="ph">[corchetes rojos]</span> aún hay que completarlos.',
-    fr:'<b>Projet.</b> Cette politique n\'a pas encore été relue par un avocat. Elle doit être vérifiée par un avocat suisse ou de l\'UE spécialisé en protection des données avant le lancement. Les textes entre <span class="ph">[crochets rouges]</span> restent à compléter.',
-    de:'<b>Entwurf.</b> Diese Datenschutzerklärung wurde noch nicht von einem Anwalt geprüft. Sie muss vor dem Start von einem Schweizer oder EU-Datenschutzanwalt geprüft werden. Texte in <span class="ph">[roten Klammern]</span> sind noch auszufüllen.'
+    en:'<b>Draft.</b> This privacy policy has not yet been reviewed by a lawyer. It must be checked by a Swiss or EU data protection lawyer before the site launches. Text in <span class="ph">[brackets]</span> still needs to be filled in.',
+    it:'<b>Bozza.</b> Questa informativa non è ancora stata rivista da un avvocato. Deve essere controllata da un avvocato svizzero o dell\'UE esperto di protezione dei dati prima del lancio. I testi tra <span class="ph">[parentesi quadre]</span> sono ancora da completare.',
+    es:'<b>Borrador.</b> Esta política aún no la ha revisado un abogado. Debe revisarla un abogado suizo o de la UE especializado en protección de datos antes del lanzamiento. Los textos entre <span class="ph">[corchetes]</span> aún hay que completarlos.',
+    fr:'<b>Projet.</b> Cette politique n\'a pas encore été relue par un avocat. Elle doit être vérifiée par un avocat suisse ou de l\'UE spécialisé en protection des données avant le lancement. Les textes entre <span class="ph">[crochets]</span> restent à compléter.',
+    de:'<b>Entwurf.</b> Diese Datenschutzerklärung wurde noch nicht von einem Anwalt geprüft. Sie muss vor dem Start von einem Schweizer oder EU-Datenschutzanwalt geprüft werden. Texte in <span class="ph">[eckigen Klammern]</span> sind noch auszufüllen.'
   };
   const CT={"en": "Contact", "it": "Contatti", "es": "Contacto", "fr": "Contact", "de": "Kontakt"};
   const LANGS=Object.keys(BANNER);
