@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · My Image</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="site.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html">My Image</a>
+    <nav class="main" aria-label="Pages">
+      <a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About Me</a><a href="research.html" data-i18n="nav_research">Research</a><a href="books.html" data-i18n="books">Books and meditations</a><a href="contact.html" data-i18n="nav_contact" aria-current="page">Contact</a>
+    </nav>
+    <label class="langs"><span class="vh" data-i18n="l_lang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
+  </div>
+</header>
+
+<main id="top">
+<section class="band page-top" id="contact" style="border-top:0">
+  <div class="wrap contact">
+    <div>
+      <h1 data-i18n="cth">Contact me</h1>
+      <p data-i18n="ctp">Questions about the weekly practice, the books or the meditations? Write to me here.</p>
+      <form class="cf" id="cf" novalidate>
+        <label><span data-i18n="ctname">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <label><span data-i18n="ctemail">Your email address</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+        <label><span data-i18n="ctmsg">Your message</span><textarea name="message" required maxlength="5000"></textarea></label>
+        <p class="cf-note" data-i18n="cthealth">Please don't include health details or anything urgent here. This form is not for emergencies.</p>
+        <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="ctconsent">I agree that my name, email address and message are sent to Ashli through the form service Formspree, and used only to reply to me, as described in the <a href="privacy.html">privacy policy</a>.</span></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div><button class="go" type="submit" data-i18n="ctsend">Send message</button></div>
+        <p class="ok" id="cfmsg" role="status"></p>
+      </form>
+    </div>
+    <div>
+      <div class="box" style="margin-bottom:24px">
+        <h3 data-i18n="sess">Sessions with Ashli</h3>
+        <p data-i18n="sessp">One-to-one sessions are not offered yet. Sign up for the weekly reminder to hear when they are.</p>
+      </div>
+      <div class="crisis">
+      <p data-i18n="crisis"><strong>If you are in crisis</strong></p>
+      <p data-i18n="crisisp">My Image is not an emergency service. If you or someone near you is in danger, call now:</p>
+      <p data-i18n="emerg">Emergency: 112 in Europe, 911 in the US</p>
+      <p data-i18n="ch">Switzerland: 143, Die Dargebotene Hand / La Main Tendue</p>
+      <p data-i18n="us">United States: call or text 988</p>
+    </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" data-i18n="foot">My Image · Ashli Sartorelli · Therapeutic Photography · Switzerland<br>Photographs © Ashli Sartorelli.</div>
+  <div class="wrap" style="margin-top:8px"><a href="contact.html" data-i18n="nav_contact">Contact</a> · <a href="privacy.html" data-i18n="privfoot">Privacy policy</a></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="i18n.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

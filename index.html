@@ -4,116 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Image</title>
-<meta name="claude:search" content="Draft website for a Therapeutic Photography practice built around a weekly photograph. Visitors look at the image, notice how it feels in the body, may take a photo of their own, choose one word, and keep the image as a phone or desktop wallpaper. Black and white photographs on a white page with one red accent, like a quiet photo journal.">
 <meta name="robots" content="noindex, nofollow">
 <link href="fonts/fonts.css" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#121212,#ececec);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e2e2e2,#2c2c2c);--zone:light-dark(#f4f4f4,#191919);--red:light-dark(#c8372d,#ff6b5e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em}
-h1{font-size:clamp(40px,6vw,64px);line-height:1.02;margin:0 0 16px}
-h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 18px}
-h3{font-size:24px;line-height:1.2;margin:0 0 8px}
-p{max-width:62ch}
-a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-.ph{color:var(--red);font-size:.88em;font-weight:500}
-.ph::before{content:"[ "}.ph::after{content:" ]"}
-.draft{background:var(--zone);font-size:13px;color:var(--soft);text-align:center;padding:7px 16px}
-.draft b{color:var(--red);font-weight:600}
-header.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-header.bar .wrap{display:flex;align-items:center;gap:20px;min-height:58px}
-.mark{font-family:Newsreader,serif;font-size:24px;text-decoration:none;white-space:nowrap}
-nav.main{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav.main a{flex:none;text-decoration:none;font-size:15px;padding:8px 10px;color:var(--soft)}
-nav.main a:hover,nav.main a:focus-visible{color:var(--ink)}
-.langs{display:flex;margin-left:auto}.vh{position:absolute;left:-9999px}
-#lang{min-height:42px;padding:6px 12px;font:500 15px "Instrument Sans",sans-serif;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.trnote{font-size:13px;color:var(--red);margin-top:8px}
-@media(max-width:760px){nav.main{display:none}}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20;max-width:90vw}
-.toast.on{opacity:1}
-
-/* this week */
-.intro{padding-top:clamp(40px,7vw,88px);padding-bottom:8px}
-.intro p.lead{font-size:19px;color:var(--soft);margin:0}
-.wk{font-size:14px;color:var(--soft);margin:0 0 10px}
-.look{background:#000;color:#eee;min-height:calc(100svh - 59px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,4vw,48px)}
-.look img{max-height:calc(100svh - 150px);width:auto;max-width:100%}
-.look .wk{color:#8a8a8a;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px;text-align:center}
-.steps{padding-top:clamp(36px,6vw,64px);padding-bottom:clamp(36px,6vw,64px)}
-#prev{max-height:70vh;width:auto;margin:0 auto}
-.step{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
-.step .n{font-family:"Instrument Sans",sans-serif;font-size:14px;color:var(--soft);line-height:1.4;padding-top:10px}
-.step .n small{display:block;font-family:"Instrument Sans",sans-serif;font-size:13px;color:var(--soft);margin-top:8px}
-.step p.say{font-family:Newsreader,serif;font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 10px}
-.step p.note{color:var(--soft);font-size:15px;margin:0}
-.step.wait{opacity:.28}
-.js .step.hidden{display:none}
-button.go,a.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--red);background:var(--red);color:#fff;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;text-decoration:none;margin-top:16px}
-button.go.quiet{background:none;color:var(--ink);border-color:var(--ink)}
-button.ghost{border:1.5px solid var(--line);background:none;color:var(--ink);min-height:44px;padding:8px 16px;border-radius:999px;font:500 14px "Instrument Sans",sans-serif;cursor:pointer;margin:16px 0 0 8px}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.word{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:6px}
-input,select{font:16px "Instrument Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
-input#w{font-family:Newsreader,serif;font-size:26px;width:min(100%,340px);border-width:0 0 2px;border-radius:0;padding:6px 2px;border-color:var(--ink)}
-.keep{display:none;padding:32px 0;border-top:1px solid var(--line)}
-.keep.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-.keep figure{margin:0}
-.cap{font-size:14px;color:var(--soft);margin-top:10px}
-.cap b{color:var(--ink);font-weight:600}
-.dl{display:flex;flex-wrap:wrap;gap:10px}
-.mine{margin-top:24px;padding:18px 20px;background:var(--zone);border-radius:4px}
-.mine ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
-.mine li{font-family:Newsreader,serif;font-size:22px}
-.mine li small{font-family:"Instrument Sans",sans-serif;font-size:12px;color:var(--soft);margin-right:6px}
-.remind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:40px 0;border-top:1px solid var(--line)}
-form.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-form.row input[type=email]{flex:1 1 220px}
-.ok{color:var(--soft);font-size:14px;min-height:1.4em;margin:8px 0 0}
-
-section.band{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
-.claim{font-size:clamp(36px,5.4vw,60px);line-height:1.04;max-width:16ch}
-.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:36px 0;border-top:1.5px solid var(--ink)}
-.four div{padding:18px 18px 18px 0}
-.four h3{font-size:30px}
-.four p{color:var(--soft);font-size:15px;margin:0}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.isnt{list-style:none;padding:0;margin:0}
-.isnt li{padding:12px 0;border-top:1px solid var(--line)}
-.facts{list-style:none;padding:0;margin:0}
-.facts li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
-.facts li span{display:block;font-size:13px;color:var(--soft)}
-.work{display:grid;gap:clamp(56px,9vw,120px);margin-top:40px}
-.work figure{margin:0 auto;max-width:860px;width:100%}
-.work img{max-height:86vh;width:auto;margin:0 auto}
-.work figcaption{text-align:center;font-size:14px;color:var(--soft);margin-top:12px}
-.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
-.items div{border-top:1.5px solid var(--ink);padding-top:14px}
-.items p{font-size:15px;color:var(--soft);margin:6px 0 0}
-.refs{list-style:none;padding:0;margin:16px 0 0}
-.refs li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5;padding-left:1.5em;text-indent:-1.5em}
-.refs a{overflow-wrap:anywhere}
-.more{font-size:15px;margin:18px 0 0}
-.box{background:var(--zone);padding:22px 24px;border-radius:4px}
-.crisis{border-left:3px solid var(--red);padding:16px 20px;background:var(--zone)}
-.crisis p{margin:4px 0}
-body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-@media(max-width:820px){.step{grid-template-columns:minmax(0,1fr);gap:8px}.keep.on,.remind,.two{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.items{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.four{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link href="site.css" rel="stylesheet">
 </head>
 <body>
+
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top">My Image</a>
-    <nav class="main" aria-label="Sections">
-      <a href="#week" data-i18n="nav_week">This week</a><a href="#practice" data-i18n="nav_practice">The practice</a><a href="#ashli" data-i18n="nav_ashli">Ashli</a><a href="#work" data-i18n="photos">Photographs</a><a href="#books" data-i18n="books">Books and meditations</a><a href="#research" data-i18n="nav_research">Research</a><a href="#safety" data-i18n="nav_safety">Safety</a>
+    <a class="mark" href="index.html">My Image</a>
+    <nav class="main" aria-label="Pages">
+      <a href="index.html" data-i18n="nav_home" aria-current="page">Home</a><a href="about.html" data-i18n="nav_about">About Me</a><a href="research.html" data-i18n="nav_research">Research</a><a href="books.html" data-i18n="books">Books and meditations</a><a href="contact.html" data-i18n="nav_contact">Contact</a>
     </nav>
     <label class="langs"><span class="vh" data-i18n="l_lang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
   </div>
@@ -178,7 +79,7 @@ body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--sof
           <button class="go" type="button" data-wp="desk" data-i18n="wpdesk">Computer wallpaper</button>
         </div>
         <p class="ok" id="dlmsg"></p>
-        <p class="more" data-i18n="keepapp">There is more to discover in the My Image app, a private place for your own photographs and words. <a href="#book">Join the waitlist</a>.</p>
+        <p class="more" data-i18n="keepapp">There is more to discover in the My Image app, a private place for your own photographs and words. <a href="books.html#book">Join the waitlist</a>.</p>
         <div class="mine" id="mine">
           <strong data-i18n="mineh">Your words so far</strong>
           <ul id="words"></ul>
@@ -221,100 +122,9 @@ body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--sof
           <li data-i18n="i3">It is not a photography class, and there are no good or bad pictures.</li>
           <li data-i18n="i4">The weekly practice is not therapy, and not an emergency service.</li>
         </ul>
-        <p style="margin-top:20px"><a href="#research" data-i18n="resmore">The background and research behind the practice</a></p>
+        <p style="margin-top:20px"><a href="research.html" data-i18n="resmore">The background and research behind the practice</a></p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band" id="ashli">
-  <div class="wrap two">
-    <div>
-      <h2>Ashli Sartorelli</h2>
-      <p data-i18n="about1">A counsellor with a master's in counseling from Webster University Geneva, a fine art portrait photographer and a meditation teacher. My Image brings the three together.</p>
-      <p data-i18n="about4">Ever since I was a child, I felt at home in the studio, because I could control the background, the lighting and the subject. I projected my feelings and emotions into the model or the composition of the photograph: it was my way of expressing myself. I would lose track of time. It was like my personal therapy, a way of expressing myself without having to use language.</p>
-      <p data-i18n="about2">A photograph holds still what we felt for only a moment. When we look at it again, we see what we chose to frame, what we left out, and details we didn't notice at the time. The image becomes a quiet mirror: it shows us something about ourselves from a little distance, without judgement. That distance is what makes reflection possible. We return to the feeling in the body, and slowly the words arrive.</p>
-      <p data-i18n="about3">For me, photography is not about the perfect picture. It is a way of listening to ourselves.</p>
-      <p class="trnote" data-i18n="trnote" hidden></p>
-    </div>
-    <ul class="facts">
-      <li data-i18n="fa1">MA in Counseling, Webster University, 2025<span>BA in Photography and Psychology, cum laude, 2022, with departmental honours in Psychology and in Media Arts</span></li>
-      <li data-i18n="fa2">Fine art portrait photography<span>Exhibited with Flyer Art Gallery in Rome, Florence and Milan (2024) and in Lugano (2025, 2026)</span></li>
-      <li data-i18n="fa3">Certified yoga nidra instructor<span>Published teacher on Insight Timer, including a premium track</span></li>
-      <li data-i18n="fa4">Psychology thesis, 2022<span>“Darkroom Photography and Photo Development Through an Art Therapy Perspective”</span></li>
-      <li data-i18n="fa5">Darkroom photography workshop, summer 2022<span>Including a darkroom photography course she ran for Ukrainian refugees, the study at the heart of her thesis</span></li>
-      <li data-i18n="fa6">Health counsellor intern, TASIS, 2024 to 2025</li>
-      <li data-i18n="fa7">University photographer and content producer, Webster University Geneva</li>
-      <li data-i18n="fa8">Further training<span>Psychological First Aid, National Child Traumatic Stress Network (2024). Research ethics, CITI Program, Social and Behavioral Research (2024)</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band" id="work">
-  <div class="wrap">
-    <h2 data-i18n="photos">Photographs</h2>
-    <p style="color:var(--soft)" data-i18n="photosp">Each one shown whole, as it was framed.</p>
-    <div class="work">
-      <figure><img src="img/hand-grass.jpg" data-i18n-alt="a_w1" alt="A spray of dry grass hanging just above an open hand, on black." loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/silhouette.jpg" data-i18n-alt="a_w2" alt="A woman in silhouette, head tilted back, against bright light." loading="lazy" width="682" height="1018"></figure>
-      <figure><img src="img/hands-daisy.jpg" data-i18n-alt="a_w3" alt="Two hands reaching towards each other beside a daisy and a sprig of dried flowers." loading="lazy" width="847" height="581"></figure>
-      <figure><img src="img/grass-skin.jpg" data-i18n-alt="a_w4" alt="Fine grass resting across the skin of a belly, in black and white." loading="lazy" width="1600" height="1067"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="books">
-  <div class="wrap">
-    <h2 data-i18n="books">Books and meditations</h2>
-    <p data-i18n="booksp">The same practice, on paper and in sound.</p>
-    <div class="items">
-      <div><h3>Look Closer</h3><p data-i18n="lc">A series of books with peer-reviewed references. Kids: <a href="https://a.co/d/0j140ZPo" rel="noopener">out now on Amazon</a>. Teens: in progress. Adults: next. All her books are on <a href="https://www.amazon.com/stores/author/B0HRPTXMRP/about" rel="noopener">her Amazon author page</a>.</p></div>
-      <div><h3>Colour What You Feel</h3><p data-i18n="cwf">Colouring books, coming soon, including a mandala-style meditation colouring book for adults: one page to colour, one page on the science.</p></div>
-      <div><h3 data-i18n="med">Meditations</h3><p data-i18n="medp">Yoga nidra and meditations that use vivid, multi-sensory images as a way into the body. <a href="https://insighttimer.com/imagomethods" rel="noopener">Listen on Insight Timer</a>.</p></div>
-    </div>
-    <div class="two" style="margin-top:48px" id="book">
-      <div class="box">
-        <h3 data-i18n="fromb">Came here from a book?</h3>
-        <p style="margin:0" data-i18n="frombp">Welcome. This week's image above is the practice from the book, with a new photograph each week.</p>
-      </div>
-      <div class="box">
-        <h3 data-i18n="app">The My Image app</h3>
-        <p style="margin:0 0 6px" data-i18n="appp">A private place for your own photographs and words. Join the waitlist to hear when it opens.</p>
-        <form class="row" id="af"><input type="email" required placeholder="Email address" data-i18n-placeholder="ph_email" aria-label="Email for the app waitlist"><button class="go" type="submit" style="margin-top:0" data-i18n="join">Join the waitlist</button></form>
-        <p class="ok" id="amsg"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="research">
-  <div class="wrap two">
-    <div>
-      <h2 data-i18n="resh">Background and research</h2>
-      <p data-i18n="p47">Ashli calls this moving "from image to embodiment". The practice is for people who want to know themselves more fully, including the parts that words alone have not reached yet: people who sense something they cannot quite name, and who are drawn to images.</p>
-      <h3 style="margin-top:32px" data-i18n="thh">Her thesis</h3>
-      <p data-i18n="thp">In her 2022 psychology thesis at Webster University Geneva, <i>Darkroom Photography and Photo Development Through an Art Therapy Perspective</i>, Ashli asked whether darkroom photography can work in a way similar to art therapy. She ran a four-class darkroom course for Ukrainian refugees and asked the participants to fill in a short survey at the end. Asked how they felt holding the negatives they had shot and developed, six of the seven who answered chose "happy" and one chose "proud".</p>
-      <p data-i18n="thp2" style="color:var(--soft)">It was a small first study: a starting point, not proof.</p>
-    </div>
-    <div>
-      <h3 data-i18n="refh">Selected references</h3>
-      <p class="note" style="color:var(--soft);font-size:14px" data-i18n="refnote">From the reference list of her thesis. The Look Closer books carry their own peer-reviewed references.</p>
-      <ul class="refs">
-        <li>Gussak, D. E., &amp; Rosal, M. L. (Eds.). (2016). <i>The Wiley handbook of art therapy</i>. Wiley.</li>
-        <li>Kurtz, J. L., &amp; Lyubomirsky, S. (2013). Happiness promotion: Using mindful photography to increase positive emotion and appreciation. In <i>Activities for teaching positive psychology: A guide for instructors</i> (pp. 133–136). American Psychological Association. <a href="https://doi.org/10.1037/14042-021" rel="noopener">doi.org/10.1037/14042-021</a></li>
-        <li>Malchiodi, C. A. (2003). <i>Handbook of art therapy</i>. The Guilford Press.</li>
-        <li>Naumburg, M. (1966). <i>Dynamically oriented art therapy: Its principles and practice</i>. Grune &amp; Stratton.</li>
-        <li>Quaglietti, S. (2018). Using photography to explore recovery themes with veterans. <i>Journal of Creativity in Mental Health, 13</i>(2), 220–230. <a href="https://doi.org/10.1080/15401383.2018.1425174" rel="noopener">doi.org/10.1080/15401383.2018.1425174</a></li>
-        <li>Weiser, J. (1999). <i>PhotoTherapy techniques: Exploring the secrets of personal snapshots and family albums</i>. Routledge.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="sessions">
-  <div class="wrap">
-    <h2 data-i18n="sess">Sessions with Ashli</h2>
-    <p data-i18n="sessp">One-to-one sessions are not offered yet. Sign up for the weekly reminder to hear when they are.</p>
   </div>
 </section>
 
@@ -338,71 +148,10 @@ body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--sof
 
 <footer>
   <div class="wrap" data-i18n="foot">My Image · Ashli Sartorelli · Therapeutic Photography · Switzerland<br>Photographs © Ashli Sartorelli.</div>
-  <div class="wrap" style="margin-top:8px"><a href="privacy.html" data-i18n="privfoot">Privacy policy</a></div>
+  <div class="wrap" style="margin-top:8px"><a href="contact.html" data-i18n="nav_contact">Contact</a> · <a href="privacy.html" data-i18n="privfoot">Privacy policy</a></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
-
 <script src="i18n.js"></script>
-<script>
-{
-  document.documentElement.classList.add('js');
-  const LANGS=['en','it','es','fr','de'];
-  const orig=new Map();
-  document.querySelectorAll('[data-i18n]').forEach(e=>orig.set(e,e.innerHTML));
-  const ATTRS=['alt','placeholder','aria-label'];
-  ATTRS.forEach(a=>document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{e._o=e._o||{};e._o[a]=e.getAttribute(a)}));
-  const EN={js_week:'Week',js_dl:"If the download didn't start, press and hold (or right-click) the image on the left and save it.",js_dl2:'Press and hold (or right-click) the image on the left and save it.',js_rem:'Draft only: nothing is saved yet. Once it is live, you will get one email a week.',js_app:'Draft only: nothing is saved yet.'};
-  let lang='en';
-  const T=k=>(lang!=='en'&&window.I18N&&I18N[lang]&&I18N[lang][k])||EN[k]||k;
-  const setLang=l=>{
-    lang=LANGS.includes(l)?l:'en';
-    const d=(window.I18N&&I18N[lang])||{};
-    document.documentElement.lang=lang;
-    orig.forEach((html,e)=>{const k=e.dataset.i18n;if(k==='trnote'){e.hidden=lang==='en';e.innerHTML=d[k]||'';return}e.innerHTML=(lang!=='en'&&d[k])||html});
-    ATTRS.forEach(a=>document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{const k=e.getAttribute('data-i18n-'+a);e.setAttribute(a,(lang!=='en'&&d[k])||e._o[a])}));
-    $('#lang').value=lang;
-    try{localStorage.setItem('myimage.lang',lang)}catch(e){}
-    if(typeof renderWords==='function'&&$('#keep').classList.contains('on'))renderWords();
-  };
-  const WEEK=1, KEY='myimage.words';
-  const $=s=>document.querySelector(s);
-  const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
-  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
-  const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const renderWords=()=>{
-    const w=load(),ks=Object.keys(w).sort((a,b)=>a-b);
-    $('#words').innerHTML=ks.map(k=>`<li><small>${esc(T('js_week'))} ${esc(k)}</small>${esc(w[k])}</li>`).join('');
-    $('#mine').style.display=ks.length?'':'none';
-  };
-  const show=n=>{const s=document.querySelector(`.step[data-s="${n}"]`);if(s){s.classList.remove('hidden');s.scrollIntoView({block:'center'});const f=s.querySelector('input,button');if(f)f.focus({preventScroll:true})}};
-  document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.next)));
-  const openKeep=()=>{const k=$('#keep');k.classList.add('on');document.querySelectorAll('.step').forEach(s=>s.classList.remove('hidden'));renderWords()};
-  $('#wf').addEventListener('submit',e=>{
-    e.preventDefault();const v=$('#w').value.trim().split(/\s+/)[0];if(!v)return;
-    const w=load();w[WEEK]=v;save(w);openKeep();$('#keep').scrollIntoView({block:'start'});
-  });
-  if(load()[WEEK]){$('#w').value=load()[WEEK];openKeep()}
-  $('#clr').addEventListener('click',()=>{save({});renderWords()});
-  const img=$('#wimg');
-  document.querySelectorAll('[data-wp]').forEach(b=>b.addEventListener('click',()=>{
-    const phone=b.dataset.wp==='phone',W=phone?1179:2560,H=phone?2556:1440;
-    const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-    x.fillStyle='#000';x.fillRect(0,0,W,H);
-    const r=Math.min(W*.92/img.naturalWidth,H*.8/img.naturalHeight),w=img.naturalWidth*r,h=img.naturalHeight*r;
-    x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
-    try{c.toBlob(bl=>{
-      const u=URL.createObjectURL(bl);$('#prev').src=u;
-      const a=document.createElement('a');a.href=u;a.download=`my-image-week-${WEEK}-${phone?'phone':'computer'}.jpg`;document.body.appendChild(a);a.click();a.remove();
-      $('#dlmsg').textContent=T('js_dl');
-    },'image/jpeg',.92)}catch(err){$('#dlmsg').textContent=T('js_dl2')}
-  }));
-  $('#rf').addEventListener('submit',e=>{e.preventDefault();$('#rmsg').textContent=T('js_rem')});
-  $('#af').addEventListener('submit',e=>{e.preventDefault();$('#amsg').textContent=T('js_app')});
-  $('#lang').addEventListener('change',e=>setLang(e.target.value));
-  let saved=null;try{saved=localStorage.getItem('myimage.lang')}catch(e){}
-  setLang(saved||(navigator.language||'en').slice(0,2).toLowerCase());
-}
-</script>
+<script src="site.js"></script>
 </body>
 </html>
