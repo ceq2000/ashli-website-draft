@@ -15,7 +15,9 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     js_soon:'soon',js_now:'this week',js_back:'Welcome back. Your word this week: “{w}”.',js_back2:'Welcome back. Last time your word was “{w}”. Here is a new image.',
     js_cf_ok:'Thank you. Your message has been sent, and Ashli will reply by email.',js_cf_err:'Sorry, the message could not be sent. Please try again later.',js_cf_off:'The contact form is not connected yet, so nothing was sent.',js_cf_req:'Please fill in your name, a valid email address and a message, and tick the box.'};
   let lang='en';
-  const T=k=>(lang!=='en'&&window.I18N&&I18N[lang]&&I18N[lang][k])||EN[k]||k;
+  // The teens page (body data-tone="teen") may override a message with a "t_" key, e.g. tu/du in FR/DE.
+  const TEEN=document.body.dataset.tone==='teen';
+  const T=k=>{const d=lang!=='en'&&window.I18N&&I18N[lang];return (d&&((TEEN&&d['t_'+k])||d[k]))||EN[k]||k};
   const KEY='myimage.words', WEEK=1;
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
   const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};

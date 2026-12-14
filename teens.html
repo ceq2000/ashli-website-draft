@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For teen readers · My Image</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="site.css" rel="stylesheet">
+</head>
+<!-- The QR code printed in Ashli's book for teens points here (www.imagomethods.com/teens, see vercel.json).
+     No account, no sign-up, no email form, nothing sent: the one word stays in this browser (localStorage "myimage.words"). -->
+<body data-tone="teen">
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html">My Image</a>
+    <nav class="main" aria-label="Pages">
+      <a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About Me</a><a href="research.html" data-i18n="nav_research">Research</a><a href="books.html" data-i18n="books">Books and meditations</a><a href="contact.html" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <label class="langs"><span class="vh" data-i18n="l_lang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
+  </div>
+</header>
+
+<main id="top">
+<section id="week" aria-labelledby="wh">
+  <div class="look">
+    <p class="wk" data-i18n="wk">Week 1</p>
+    <img id="wimg" data-i18n-alt="a_week" src="img/hands-clasped.jpg" alt="Black and white photograph by Ashli Sartorelli: two hands clasped tightly, fingers interlocked, on black." width="1600" height="1032">
+  </div>
+  <div class="wrap intro">
+    <p class="wk" data-i18n="t_kicker">For teen readers of Ashli's book</p>
+    <h1 id="wh" data-i18n="t_h1">Welcome. Look first. The words come last.</h1>
+    <p class="lead" data-i18n="t_lead">A new photograph each week, with a short practice. There are no right or wrong answers. No account, no sign-up, nothing to send.</p>
+    <p class="back" id="back" hidden></p>
+  </div>
+
+  <div class="wrap steps">
+    <div class="pg">
+    <aside class="still" aria-hidden="true"><img src="img/hands-clasped.jpg" alt=""></aside>
+    <div class="flow">
+    <div class="step" data-s="1">
+      <div class="n" data-i18n="t_n1">Notice it</div>
+      <div>
+        <p class="say" data-i18n="t_look">What are these hands doing, or about to do?</p>
+        <button class="go quiet" type="button" data-next="2" data-i18n="next">Next</button>
+      </div>
+    </div>
+    <div class="step hidden" data-s="2">
+      <div class="n" data-i18n="t_n2">Feel it in the body</div>
+      <div>
+        <p class="say" data-i18n="t_s2">Where do you feel it?</p>
+        <p class="note" data-i18n="t_s2note">No words yet. Skip this if it doesn't feel right today.</p>
+        <a class="again" href="#week" data-i18n="t_again">Look at the image again</a>
+        <button class="go quiet" type="button" data-next="3" data-i18n="next">Next</button>
+      </div>
+    </div>
+    <div class="step hidden" data-s="3">
+      <div class="n" data-i18n="t_n3">Give it form <small>if you like</small></div>
+      <div>
+        <p class="say" data-i18n="t_s3">Photograph something near you that holds the same feeling.</p>
+        <p class="note" data-i18n="t_s3note">It stays on your phone. You don't share it with anyone here.</p>
+        <a class="again" href="#week" data-i18n="t_again">Look at the image again</a>
+        <button class="go quiet" type="button" data-next="4" data-i18n="next">Next</button><button class="ghost" type="button" data-next="4" data-i18n="skip">Skip</button>
+      </div>
+    </div>
+    <div class="step hidden" data-s="4">
+      <div class="n" data-i18n="t_n4">Find the words</div>
+      <div>
+        <p class="say" data-i18n="t_s4">One word.</p>
+        <form class="word" id="wf">
+          <label class="ph" for="w" style="position:absolute;left:-9999px" data-i18n="oneword">One word</label>
+          <input id="w" name="w" data-i18n-placeholder="ph_word" autocomplete="off" maxlength="40" placeholder="one word" aria-label="One word for what you felt" data-i18n-aria-label="t_l_word" required>
+          <button class="go" type="submit" data-i18n="t_keep">Keep this week's image</button>
+        </form>
+        <p class="note" style="margin-top:12px" data-i18n="t_s4note">It stays on this device. Nothing is sent anywhere.</p>
+        <a class="again" href="#week" data-i18n="t_again">Look at the image again</a>
+      </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="keep" id="keep" aria-live="polite">
+      <figure>
+        <img id="prev" data-i18n-alt="a_prev" src="img/hands-clasped.jpg" alt="This week's photograph, to keep as a wallpaper.">
+      </figure>
+      <div>
+        <h3 data-i18n="t_keeph">Keep it for the week</h3>
+        <p data-i18n="t_keepp">The image stays whole, on black, the way it was framed. Nothing is cropped.</p>
+        <div class="dl">
+          <button class="go" type="button" data-wp="phone" data-i18n="wpphone">Phone wallpaper</button>
+          <button class="go" type="button" data-wp="desk" data-i18n="wpdesk">Computer wallpaper</button>
+        </div>
+        <p class="ok" id="dlmsg"></p>
+        <p class="more" data-i18n="t_comeback">Come back next week for a new photograph.</p>
+        <div class="mine" id="mine">
+          <strong data-i18n="t_mineh">Your words so far</strong>
+          <ul id="words"></ul>
+          <p class="note" style="font-size:13px;color:var(--soft);margin:10px 0 0"><span data-i18n="t_mineonly">They are saved only in this browser. If someone else uses this phone or computer, they could see them, so clear them whenever you like.</span> <button class="ghost" type="button" id="clr" style="margin:0 0 0 6px;min-height:36px;padding:4px 12px" data-i18n="clear">Clear</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="isnt">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="t_isnth">What it is not</h2>
+      <ul class="isnt">
+        <li data-i18n="t_i1">It is not a diagnosis or a psychological test, and nobody grades you.</li>
+        <li data-i18n="t_i2">Nobody reads or interprets your photographs or your words.</li>
+        <li data-i18n="t_i3">It is not a photography class, and there are no good or bad pictures.</li>
+        <li data-i18n="t_i4">It is not therapy, and not an emergency service.</li>
+      </ul>
+    </div>
+    <div class="crisis" id="help">
+      <p data-i18n="t_crisis"><strong>If things feel like too much</strong></p>
+      <p data-i18n="t_crisisp">Talk to an adult you trust. If you or someone near you is in danger, call now:</p>
+      <p data-i18n="emerg">Emergency: 112 in Europe, 911 in the US</p>
+      <p data-i18n="t_ch">Switzerland: 147, for young people, by phone, text or chat at <a href="https://www.147.ch" rel="noopener">147.ch</a> (Pro Juventute)</p>
+      <p data-i18n="t_eu">Most EU countries: 116 111, the helpline for children and young people</p>
+      <p data-i18n="us">United States: call or text 988</p>
+      <p data-i18n="t_other">Anywhere else: <a href="https://findahelpline.com" rel="noopener">findahelpline.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="parents">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="t_parh">For parents and carers</h2>
+      <p data-i18n="t_par1">This page goes with Ashli Sartorelli's book for teens. Each week it shows one of her photographs and a short, quiet practice: look at the image, notice where it is felt in the body, take a photo if they like, and choose one word.</p>
+    </div>
+    <div>
+      <ul class="facts">
+        <li data-i18n="t_par2">There is no account, no sign-up and no email form on this page.</li>
+        <li data-i18n="t_par3">Nothing your teen types or photographs is sent to us or to anyone else. The one word is kept only in this browser, and they can clear it at any time.</li>
+        <li data-i18n="t_par4">There are no comments, chat, ads, cookies or tracking.</li>
+        <li data-i18n="t_par5">It is not therapy and not an emergency service. If you are worried about your teen, please talk to your doctor or a local service, or use the numbers on this page.</li>
+      </ul>
+      <p style="margin-top:20px" data-i18n="t_par6">Questions? You can write to Ashli through the <a href="contact.html">contact page</a>. Read the <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" data-i18n="foot">My Image · Ashli Sartorelli · Therapeutic Photography · Switzerland<br>Photographs © Ashli Sartorelli.</div>
+  <div class="wrap" style="margin-top:8px"><a href="contact.html" data-i18n="nav_contact">Contact</a> · <a href="privacy.html" data-i18n="privfoot">Privacy policy</a></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="i18n.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

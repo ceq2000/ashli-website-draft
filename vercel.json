@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/teens/", "destination": "/teens", "permanent": true },
+    { "source": "/Teens", "destination": "/teens", "permanent": true },
+    { "source": "/TEENS", "destination": "/teens", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/teens", "destination": "/teens.html" }
+  ]
+}
