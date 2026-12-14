@@ -141,3 +141,8 @@ ol.path li small{display:block;font:400 13px "Instrument Sans",sans-serif;color:
 /* Ashli's line drawings: one-colour PNG masks, so they take the text colour in light and dark mode */
 .art{display:block;height:150px;width:100%;max-width:100%;background:var(--ink);-webkit-mask:var(--art) left center/contain no-repeat;mask:var(--art) left center/contain no-repeat;margin:0 0 14px}
 .items.four-up .art{height:96px}
+/* Books page: each book as a card, drawing centred */
+.items.cards div{background:var(--zone);border-top:0;border-radius:6px;padding:24px 24px 26px}
+.items.cards .art{-webkit-mask-position:center;mask-position:center;height:170px;margin-bottom:18px}
+.items.four-up.cards .art{height:110px}
+.cameo{display:block;width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 18px;background:#fff}
