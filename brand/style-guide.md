@@ -57,6 +57,7 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 ## 5. Photographs
 - Keep them black and white. Never tint them, filter them or lay colour over them, and never put text on top of them.
 - Never crop them. Show the whole image with generous margin on soft white or neutral black, never on blue-black. Wallpapers sit on black.
+- One exception: the collage puzzle on About Me, where each photo is cut to a puzzle piece (CEQ, 24 December 2026).
 - Credit her by name, and get model releases for any recognisable person.
 
 ## 6. Other digital uses
