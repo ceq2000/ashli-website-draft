@@ -13,7 +13,8 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
   ATTRS.forEach(a=>document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{e._o=e._o||{};e._o[a]=e.getAttribute(a)}));
   const EN={js_week:'Week',js_dl:"If the download didn't start, press and hold (or right-click) the image on the left and save it.",js_dl2:'Press and hold (or right-click) the image on the left and save it.',js_rem:'Draft only: nothing is saved yet. Once it is live, you will get one email a week.',js_app:'Draft only: nothing is saved yet.',
     js_soon:'soon',js_now:'this week',js_back:'Welcome back. Your word this week: “{w}”.',js_back2:'Welcome back. Last time your word was “{w}”. Here is a new image.',
-    js_cf_ok:'Thank you. Your message has been sent, and Ashli will reply by email.',js_cf_err:'Sorry, the message could not be sent. Please try again later.',js_cf_off:'The contact form is not connected yet, so nothing was sent.',js_cf_req:'Please fill in your name, a valid email address and a message, and tick the box.'};
+    js_cf_ok:'Thank you. Your message has been sent, and Ashli will reply by email.',js_cf_err:'Sorry, the message could not be sent. Please try again later.',js_cf_off:'The contact form is not connected yet, so nothing was sent.',js_cf_req:'Please fill in your name, a valid email address and a message, and tick the box.',
+    js_c_hint:'Choose two pieces to swap them.',js_c_sel:'Now choose the piece to swap it with.',js_c_count:'{n} of 12 pieces in place',js_c_done:'The collage is complete.',js_c_pos:'Position {n}: {x}',a_ashli:'Ashli Sartorelli, laughing',c_back:'A curved back',c_hand_side:'A hand holding a waist',c_pinch:'Fingers pinching the skin of an arm',c_net_hands:'Clasped hands in net gloves',c_net_arm:'A raised arm in a net glove',c_hair_hand:'A hand below blonde hair',c_cupped_hands:'Two cupped hands',c_arm:'An arm in light',c_elbow:'A bent arm',c_hand_grass:'A hand and dry grass',c_forearms:'Two forearms side by side'};
   let lang='en';
   // The teens page (body data-tone="teen") may override a message with a "t_" key, e.g. tu/du in FR/DE.
   const TEEN=document.body.dataset.tone==='teen';
@@ -40,6 +41,57 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     const t=w[WEEK]?T('js_back').replace('{w}',w[WEEK]):past.length?T('js_back2').replace('{w}',w[past[0]]):'';
     b.textContent=t;b.hidden=!t;
   };
+  // Collage puzzle (About Me only): choose two pieces to swap them. PIECES is the finished order.
+  const PIECES=['back','hair-hand','elbow','net-hands','hand-grass','ashli','cupped-hands','arm','pinch','net-arm','forearms','hand-side'];
+  const board=$('#board'),U=300,NS='http://www.w3.org/2000/svg';
+  let order=PIECES.map((_,i)=>i),picked=null,touched=false;
+  // One shared edge from a to b, with a tab on the side given by sign.
+  const edge=(a,b,sign)=>{
+    const dx=b[0]-a[0],dy=b[1]-a[1],p=(t,d=0)=>[a[0]+dx*t-dy/U*d*sign,a[1]+dy*t+dx/U*d*sign];
+    return [[a,p(.34)],[p(.34),p(.43),p(.37,31),p(.5,31)],[p(.5,31),p(.63,31),p(.57),p(.66)],[p(.66),b]];
+  };
+  const piecePath=(c,r,C,R)=>{
+    const pt=(x,y)=>[(x-c)*U,(y-r)*U],back=e=>e.slice().reverse().map(s=>s.slice().reverse());
+    const across=y=>y===0||y===R?[[pt(c,y),pt(c+1,y)]]:edge(pt(c,y),pt(c+1,y),(c+y)%2?1:-1);
+    const down=x=>x===0||x===C?[[pt(x,r),pt(x,r+1)]]:edge(pt(x,r),pt(x,r+1),(x+r)%2?-1:1);
+    const parts=[...across(r),...down(c+1),...back(across(r+1)),...back(down(c))];
+    return 'M0 0'+parts.map(s=>(s.length===2?'L':'C')+s.slice(1).map(p=>p.map(n=>+n.toFixed(1)).join(' ')).join(' ')).join('')+'Z';
+  };
+  const buildCollage=()=>{
+    const C=+getComputedStyle(board).getPropertyValue('--cols'),R=PIECES.length/C;
+    board.innerHTML=PIECES.map((_,i)=>{
+      const c=i%C,r=Math.floor(i/C),d=piecePath(c,r,C,R);
+      return `<button type="button" style="left:${c*100/C}%;top:${r*100/R}%"><svg viewBox="0 0 ${U} ${U}" aria-hidden="true"><clipPath id="cp${i}"><path d="${d}"/></clipPath><image x="-34" y="-34" width="368" height="368" clip-path="url(#cp${i})"/><path class="seam" d="${d}"/><path class="ring" d="${d}"/></svg></button>`;
+    }).join('');
+  };
+  const renderCollage=()=>{
+    if(!board)return;
+    [...board.children].forEach((b,i)=>{
+      const name=PIECES[order[i]],src=`img/collage/${name}.jpg`,img=b.querySelector('image');
+      if(img.getAttribute('href')!==src)img.setAttribute('href',src);
+      b.setAttribute('aria-label',T('js_c_pos').replace('{n}',i+1).replace('{x}',T(name==='ashli'?'a_ashli':'c_'+name.replace('-','_'))));
+      b.setAttribute('aria-pressed',picked===i);
+    });
+    const n=order.filter((v,i)=>v===i).length;
+    $('#cmsg').textContent=picked!==null?T('js_c_sel'):!touched?T('js_c_hint'):n===PIECES.length?T('js_c_done'):T('js_c_count').replace('{n}',n);
+  };
+  if(board){
+    buildCollage();
+    matchMedia('(max-width:600px)').addEventListener('change',()=>{buildCollage();renderCollage()});
+    board.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      const i=[...board.children].indexOf(b);
+      if(picked===null)picked=i;
+      else{if(picked!==i){[order[picked],order[i]]=[order[i],order[picked]];touched=true}picked=null}
+      renderCollage();
+    });
+    board.addEventListener('keydown',e=>{if(e.key==='Escape'&&picked!==null){picked=null;renderCollage()}});
+    $('#cshuffle').addEventListener('click',()=>{
+      do{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}while(order.some((v,i)=>v===i));
+      picked=null;touched=true;renderCollage();
+    });
+    $('#csolve').addEventListener('click',()=>{order=PIECES.map((_,i)=>i);picked=null;touched=true;renderCollage()});
+  }
   const setLang=l=>{
     lang=LANGS.includes(l)?l:'en';
     const d=(window.I18N&&I18N[lang])||{};
@@ -49,7 +101,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     if($('#lang'))$('#lang').value=lang;
     try{localStorage.setItem('myimage.lang',lang)}catch(e){}
     if($('#keep')&&$('#keep').classList.contains('on'))renderWords();
-    renderBack();
+    renderBack();renderCollage();
   };
 
   // Weekly practice (home page only)
