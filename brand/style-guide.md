@@ -50,8 +50,10 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 | Turquoise on soft white | 1.5 | **no**, not used |
 
 ## 4. Type
-- Headings and short prompts use **Cormorant Infant italic**, medium weight: soft and slightly cursive. It is also the heading font in Ashli's own palette PDF. Text uses **Nunito**, which has rounded ends. Both are self-hosted, free (SIL OFL) and cover all five languages (CEQ asked for softer, slightly cursive fonts, 25 December 2026).
-- Keep the italic for headings and single lines. Paragraphs, buttons and forms stay in Nunito so they are easy to read.
+- All text on the site uses **Playwrite NZ**, a joined handwriting font (CEQ chose it, 25 December 2026). Use the plain version, not "Playwrite NZ Guides", which prints handwriting guide lines behind every word.
+- Headings use weight 300 and text uses 400, the heaviest there is. Nothing goes below 14px, and text needs a line height of about 1.75.
+- The quote on the camera lens stays in **Newsreader**. Text inside images and logos is left as drawn.
+- Both fonts are self-hosted, free (SIL OFL) and cover all five languages.
 - Use sentence case, and always write "Therapeutic Photography" with capitals.
 
 ## 5. Photographs
@@ -61,9 +63,9 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 - Credit her by name, and get model releases for any recognisable person.
 
 ## 6. Other digital uses
-- **Social posts**: use 1080×1350. Place the whole photo on soft white or black, with at most one line in Cormorant Infant italic below it. No burgundy.
+- **Social posts**: use 1080×1350. Place the whole photo on soft white or black, with at most one line in Playwrite NZ below it. No burgundy.
 - **YouTube, Insight Timer and other covers**: put the photo on black, with a title of six words at most in soft white.
-- **Email**: soft white background and one burgundy button with white text. Font fallbacks are Georgia and Arial.
+- **Email**: soft white background and one burgundy button with white text. Email apps cannot be relied on to load Playwrite NZ, so use Georgia and Arial.
 - **App**: black by default for evening use, with soft white as the light mode.
 
 ## 7. Do and don't
