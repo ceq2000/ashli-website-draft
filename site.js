@@ -104,6 +104,22 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     renderBack();renderCollage();
   };
 
+  // Camera flash (home page only): one burst when the camera comes into view, and one per press.
+  // At least 2 seconds apart, so it never comes near the limit of three flashes a second.
+  const cam=$('.cam');
+  if(cam){
+    let last=0;
+    const fire=()=>{
+      const now=Date.now();if(now-last<2000)return;last=now;
+      cam.classList.remove('fire');void cam.offsetWidth;cam.classList.add('fire');
+    };
+    $('#flash').addEventListener('click',fire);
+    Promise.all([...cam.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{
+      let t;
+      new IntersectionObserver(es=>{clearTimeout(t);if(es[es.length-1].isIntersecting)t=setTimeout(fire,900)},{threshold:.6}).observe(cam);
+    });
+  }
+
   // Weekly practice (home page only)
   if($('#wf')){
     const show=n=>{const s=document.querySelector(`.step[data-s="${n}"]`);if(s){s.classList.remove('hidden');s.scrollIntoView({block:'center'});const f=s.querySelector('.say');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}};
