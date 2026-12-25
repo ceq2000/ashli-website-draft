@@ -9,3 +9,5 @@ The camera at the top of the home page is a 3D render made for this site, not on
     python brand/camera/finish.py off.png on.png
 
 The quote for the lens goes in `<p id="lens-quote">` in index.html, and under `lens_quote` in i18n.js for the other languages.
+
+To change the picture of the week: add the photo to `img/`, point the three image tags in index.html and in teens.html at it (with its width and height), then update the week number (`wk`, and `WEEK` in site.js), the Look question (`looknote`, `t_look`) and the image description (`a_week`) in the pages and in i18n.js.

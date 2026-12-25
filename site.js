@@ -19,7 +19,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
   // The teens page (body data-tone="teen") may override a message with a "t_" key, e.g. tu/du in FR/DE.
   const TEEN=document.body.dataset.tone==='teen';
   const T=k=>{const d=lang!=='en'&&window.I18N&&I18N[lang];return (d&&((TEEN&&d['t_'+k])||d[k]))||EN[k]||k};
-  const KEY='myimage.words', WEEK=1;
+  const KEY='myimage.words', WEEK=2;
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
   const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,7 +30,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     for(let k=1;k<=last;k++){
       const wk=`<small>${esc(T('js_week'))} ${k}</small>`;
       if(w[k])li.push(`<li>${wk}${esc(w[k])}</li>`);
-      else li.push(`<li class="soon">${wk}${esc(T(k===WEEK?'js_now':k>WEEK?'js_soon':'js_week')+(k<WEEK?' '+k:''))}</li>`);
+      else if(k>=WEEK)li.push(`<li class="soon">${wk}${esc(T(k===WEEK?'js_now':'js_soon'))}</li>`);
     }
     $('#words').innerHTML=li.join('');
     $('#mine').style.display=ks.length?'':'none';
