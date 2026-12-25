@@ -105,6 +105,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
   };
 
   // Camera flash (home page only): one burst when the camera comes into view, and one per press.
+  // The quote on the lens appears after each burst (site.css).
   // At least 2 seconds apart, so it never comes near the limit of three flashes a second.
   const cam=$('.cam');
   if(cam){
@@ -116,7 +117,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     $('#flash').addEventListener('click',fire);
     Promise.all([...cam.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{
       let t;
-      new IntersectionObserver(es=>{clearTimeout(t);if(es[es.length-1].isIntersecting)t=setTimeout(fire,900)},{threshold:.6}).observe(cam);
+      new IntersectionObserver(es=>{clearTimeout(t);if(es[es.length-1].isIntersecting)t=setTimeout(fire,900)},{threshold:.4}).observe(cam);
     });
   }
 
