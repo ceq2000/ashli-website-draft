@@ -50,8 +50,10 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 | Turquoise on soft white | 1.5 | **no**, not used |
 
 ## 4. Type
-- Headings use **Newsreader**. Text uses **Instrument Sans**. Both are self-hosted, free (SIL OFL) and cover all five languages.
-- Her PDF previews use Cormorant Infant and Jost. We can switch if she prefers.
+- All text on the site uses **Playwrite NZ**, a joined handwriting font (CEQ chose it, 25 December 2026). Use the plain version, not "Playwrite NZ Guides", which prints handwriting guide lines behind every word.
+- Headings use weight 300 and text uses 400, the heaviest there is. Nothing goes below 14px, and text needs a line height of about 1.75.
+- The quote on the camera lens stays in **Newsreader**. Text inside images and logos is left as drawn.
+- Both fonts are self-hosted, free (SIL OFL) and cover all five languages.
 - Use sentence case, and always write "Therapeutic Photography" with capitals.
 
 ## 5. Photographs
@@ -61,9 +63,9 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 - Credit her by name, and get model releases for any recognisable person.
 
 ## 6. Other digital uses
-- **Social posts**: use 1080×1350. Place the whole photo on soft white or black, with at most one line in Newsreader below it. No burgundy.
+- **Social posts**: use 1080×1350. Place the whole photo on soft white or black, with at most one line in Playwrite NZ below it. No burgundy.
 - **YouTube, Insight Timer and other covers**: put the photo on black, with a title of six words at most in soft white.
-- **Email**: soft white background and one burgundy button with white text. Font fallbacks are Georgia and Arial.
+- **Email**: soft white background and one burgundy button with white text. Email apps cannot be relied on to load Playwrite NZ, so use Georgia and Arial.
 - **App**: black by default for evening use, with soft white as the light mode.
 
 ## 7. Do and don't
@@ -89,5 +91,4 @@ Black line drawings, kept as originals in `brand/artwork/` (duplicates removed).
 
 ## 8. Still open
 1. Logo: Ashli sent her drawings (13 Dec, now in `brand/artwork/`). Candidates for the My Image mark: butterfly figure solid, butterfly figure outline, lotus figure, butterfly in a magnifier. The ripple "i" was drawn for Imago Methods. Or use the name alone as a wordmark.
-2. Fonts: keep Newsreader and Instrument Sans, or switch to Cormorant Infant and Jost.
-3. Spelling: the colouring book logo says "Color What You Feel"; the site says "Colour". Pick one.
+2. Spelling: the colouring book logo says "Color What You Feel"; the site says "Colour". Pick one.
