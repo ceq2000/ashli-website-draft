@@ -249,11 +249,14 @@ h3.gap{margin-top:32px}
   .fit form.cf>*{grid-column:1/-1}
   .fit form.cf>label:nth-of-type(1){grid-column:1}
   .fit form.cf>label:nth-of-type(2){grid-column:2}
-  .fit form.cf textarea{min-height:0;height:clamp(76px,calc(100svh - 590px),220px)}
+  .fit form.cf textarea{min-height:0;height:clamp(60px,calc(100svh - 616px),260px)}
   .fit form.cf .cf-note{margin:0;line-height:1.45}
   .fit form.cf .consent{line-height:1.45}
   .fit form.cf .go{margin-top:0}
-  .fit form.cf .ok{margin:0}
+  /* The message after sending sits beside the button, and the thin footer shows on load */
+  .fit form.cf>div:has(.go){grid-column:1}
+  .fit form.cf .ok{margin:0 0 0 -70px;grid-column:2;align-self:center;min-height:0;line-height:1.35}
+  section#contact.fit{padding:20px 0 16px}
   .fit .crisis p{line-height:1.5;margin:4px 0}
 }
 
