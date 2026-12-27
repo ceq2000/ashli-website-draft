@@ -15,7 +15,8 @@
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="index.html">My Image</a>
-    <nav class="main" aria-label="Pages">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="pages" data-i18n="nav_menu">Menu</button>
+    <nav class="main" id="pages" aria-label="Pages">
       <a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About Me</a><a href="research.html" data-i18n="nav_research">Research</a><a href="books.html" data-i18n="books">Books and meditations</a><a href="projects.html" data-i18n="nav_projects">Other projects</a><a href="contact.html" data-i18n="nav_contact">Contact</a>
     </nav>
     <label class="langs"><span class="vh" data-i18n="l_lang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
@@ -96,7 +97,7 @@
         <div class="mine" id="mine">
           <strong data-i18n="t_mineh">Your words so far</strong>
           <ul id="words"></ul>
-          <p class="note" style="font-size:14px;color:var(--soft);margin:10px 0 0"><span data-i18n="t_mineonly">They are saved only in this browser. If someone else uses this phone or computer, they could see them, so clear them whenever you like.</span> <button class="ghost" type="button" id="clr" style="margin:0 0 0 6px;min-height:36px;padding:4px 12px" data-i18n="clear">Clear</button></p>
+          <p class="note"><span data-i18n="t_mineonly">They are saved only in this browser. If someone else uses this phone or computer, they could see them, so clear them whenever you like.</span> <button class="ghost" type="button" id="clr" style="margin:0 0 0 6px" data-i18n="clear">Clear</button></p>
         </div>
       </div>
     </div>
@@ -117,10 +118,10 @@
     <div class="crisis" id="help">
       <p data-i18n="t_crisis"><strong>If things feel like too much</strong></p>
       <p data-i18n="t_crisisp">Talk to an adult you trust. If you or someone near you is in danger, call now:</p>
-      <p data-i18n="emerg">Emergency: 112 in Europe, 911 in the US</p>
-      <p data-i18n="t_ch">Switzerland: 147, for young people, by phone, text or chat at <a href="https://www.147.ch" rel="noopener">147.ch</a> (Pro Juventute)</p>
-      <p data-i18n="t_eu">Most EU countries: 116 111, the helpline for children and young people</p>
-      <p data-i18n="us">United States: call or text 988</p>
+      <p data-i18n="emerg">Emergency: <a href="tel:112">112</a> in Europe, <a href="tel:911">911</a> in the US</p>
+      <p data-i18n="t_ch">Switzerland: <a href="tel:147">147</a>, for young people, by phone, text or chat at <a href="https://www.147.ch" rel="noopener">147.ch</a> (Pro Juventute)</p>
+      <p data-i18n="t_eu">Most EU countries: <a href="tel:116111">116 111</a>, the helpline for children and young people</p>
+      <p data-i18n="us">United States: call or text <a href="tel:988">988</a></p>
       <p data-i18n="t_other">Anywhere else: <a href="https://findahelpline.com" rel="noopener">findahelpline.com</a></p>
     </div>
   </div>
