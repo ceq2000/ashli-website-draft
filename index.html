@@ -13,7 +13,8 @@
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="index.html">My Image</a>
-    <nav class="main" aria-label="Pages">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="pages" data-i18n="nav_menu">Menu</button>
+    <nav class="main" id="pages" aria-label="Pages">
       <a href="index.html" data-i18n="nav_home" aria-current="page">Home</a><a href="about.html" data-i18n="nav_about">About Me</a><a href="research.html" data-i18n="nav_research">Research</a><a href="books.html" data-i18n="books">Books and meditations</a><a href="projects.html" data-i18n="nav_projects">Other projects</a><a href="contact.html" data-i18n="nav_contact">Contact</a>
     </nav>
     <label class="langs"><span class="vh" data-i18n="l_lang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
@@ -41,22 +42,6 @@
       <li data-i18n="n4">Find the words</li>
     </ol>
     <p style="font-size:19px" data-i18n="prac">Therapeutic Photography, not phototherapy. The photograph comes first. The words follow.</p>
-    <div class="two" style="margin-top:40px">
-      <div>
-        <blockquote class="serif" style="margin:0;font-size:21px;line-height:1.4;border-left:2px solid var(--ink);padding-left:18px"><span data-i18n="quote">“We all already use Therapeutic Photography without realising it: every time we photograph something because it moved us, we are capturing a feeling we could not yet put into words.”</span><footer style="font:400 14px/1.4 'Playwrite NZ',cursive;color:var(--soft);margin-top:8px">Ashli Sartorelli</footer></blockquote>
-        <p class="trnote" data-i18n="trnote" hidden></p>
-      </div>
-      <div>
-        <h3 data-i18n="isnth">What it is not</h3>
-        <ul class="isnt">
-          <li data-i18n="i1">It is not a diagnosis or a psychological test.</li>
-          <li data-i18n="i2">Nobody reads or interprets your photographs for you.</li>
-          <li data-i18n="i3">It is not a photography class, and there are no good or bad pictures.</li>
-          <li data-i18n="i4">The weekly practice is not therapy, and not an emergency service.</li>
-        </ul>
-        <p style="margin-top:20px"><a href="research.html" data-i18n="resmore">The background and research behind the practice</a></p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -132,7 +117,7 @@
         <div class="mine" id="mine">
           <strong data-i18n="mineh">Your words so far</strong>
           <ul id="words"></ul>
-          <p class="note" style="font-size:14px;color:var(--soft);margin:10px 0 0"><span data-i18n="mineonly">Only you can see these, on this device.</span> <button class="ghost" type="button" id="clr" style="margin:0 0 0 6px;min-height:36px;padding:4px 12px" data-i18n="clear">Clear</button></p>
+          <p class="note"><span data-i18n="mineonly">Only you can see these, on this device.</span> <button class="ghost" type="button" id="clr" style="margin:0 0 0 6px" data-i18n="clear">Clear</button></p>
         </div>
       </div>
     </div>
@@ -149,6 +134,27 @@
           <button class="go" type="submit" style="margin-top:0" data-i18n="remind">Remind me</button>
         </form>
         <p class="ok" id="rmsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about-practice">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <blockquote class="serif" style="margin:0;font-size:21px;line-height:1.4;border-left:2px solid var(--ink);padding-left:18px"><span data-i18n="quote">“We all already use Therapeutic Photography without realising it: every time we photograph something because it moved us, we are capturing a feeling we could not yet put into words.”</span><footer style="font-size:16px;line-height:1.4;color:var(--soft);margin-top:8px">Ashli Sartorelli</footer></blockquote>
+        <p class="trnote" data-i18n="trnote" hidden></p>
+      </div>
+      <div>
+        <h3 data-i18n="isnth">What it is not</h3>
+        <ul class="isnt">
+          <li data-i18n="i1">It is not a diagnosis or a psychological test.</li>
+          <li data-i18n="i2">Nobody reads or interprets your photographs for you.</li>
+          <li data-i18n="i3">It is not a photography class, and there are no good or bad pictures.</li>
+          <li data-i18n="i4">The weekly practice is not therapy, and not an emergency service.</li>
+        </ul>
+        <p style="margin-top:20px"><a href="research.html" data-i18n="resmore">The background and research behind the practice</a></p>
       </div>
     </div>
   </div>
@@ -176,9 +182,9 @@
     <div class="crisis">
       <p data-i18n="crisis"><strong>If you are in crisis</strong></p>
       <p data-i18n="crisisp">My Image is not an emergency service. If you or someone near you is in danger, call now:</p>
-      <p data-i18n="emerg">Emergency: 112 in Europe, 911 in the US</p>
-      <p data-i18n="ch">Switzerland: 143, Die Dargebotene Hand / La Main Tendue</p>
-      <p data-i18n="us">United States: call or text 988</p>
+      <p data-i18n="emerg">Emergency: <a href="tel:112">112</a> in Europe, <a href="tel:911">911</a> in the US</p>
+      <p data-i18n="ch">Switzerland: <a href="tel:143">143</a>, Die Dargebotene Hand / La Main Tendue</p>
+      <p data-i18n="us">United States: call or text <a href="tel:988">988</a></p>
     </div>
   </div>
 </section>

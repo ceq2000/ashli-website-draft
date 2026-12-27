@@ -1,6 +1,7 @@
 /* Self-hosted fonts (SIL Open Font License), served from this site so no visitor data goes to Google.
-   Playwrite NZ (the plain version, without the handwriting guide lines) is the font for all text.
-   Newsreader is used only for the quote on the camera lens. */
+   Playwrite NZ (the plain version, without the handwriting guide lines) is Ashli's voice: headings, prompts, stories, buttons.
+   It stops at weight 400 and has no italic, so never ask it for bold or italic.
+   Newsreader is for facts (safety, forms, references, privacy) and the quote on the camera lens. */
 /* latin-ext */
 @font-face {
   font-family: 'Playwrite NZ';
@@ -23,8 +24,17 @@
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
   src: url(Newsreader-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F;
+}
+/* latin, used for the titles in the reference list */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(Newsreader-Italic-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F;
 }

@@ -168,6 +168,14 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     });
   }
 
+  // Narrow screens: the Menu button opens and closes the list of pages.
+  const menu=$('.menu');
+  if(menu){
+    const open=on=>{$('#pages').classList.toggle('open',on);menu.setAttribute('aria-expanded',on)};
+    menu.addEventListener('click',()=>open(menu.getAttribute('aria-expanded')!=='true'));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){open(false);menu.focus()}});
+  }
+
   if($('#lang'))$('#lang').addEventListener('change',e=>setLang(e.target.value));
   let saved=null;try{saved=localStorage.getItem('myimage.lang')}catch(e){}
   setLang(saved||(navigator.language||'en').slice(0,2).toLowerCase());

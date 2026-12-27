@@ -13,7 +13,8 @@
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="index.html">My Image</a>
-    <nav class="main" aria-label="Pages">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="pages" data-i18n="nav_menu">Menu</button>
+    <nav class="main" id="pages" aria-label="Pages">
       <a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About Me</a><a href="research.html" data-i18n="nav_research">Research</a><a href="books.html" data-i18n="books">Books and meditations</a><a href="projects.html" data-i18n="nav_projects">Other projects</a><a href="contact.html" data-i18n="nav_contact" aria-current="page">Contact</a>
     </nav>
     <label class="langs"><span class="vh" data-i18n="l_lang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
@@ -45,9 +46,9 @@
       <div class="crisis">
       <p data-i18n="crisis"><strong>If you are in crisis</strong></p>
       <p data-i18n="crisisp">My Image is not an emergency service. If you or someone near you is in danger, call now:</p>
-      <p data-i18n="emerg">Emergency: 112 in Europe, 911 in the US</p>
-      <p data-i18n="ch">Switzerland: 143, Die Dargebotene Hand / La Main Tendue</p>
-      <p data-i18n="us">United States: call or text 988</p>
+      <p data-i18n="emerg">Emergency: <a href="tel:112">112</a> in Europe, <a href="tel:911">911</a> in the US</p>
+      <p data-i18n="ch">Switzerland: <a href="tel:143">143</a>, Die Dargebotene Hand / La Main Tendue</p>
+      <p data-i18n="us">United States: call or text <a href="tel:988">988</a></p>
     </div>
     </div>
   </div>

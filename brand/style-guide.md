@@ -50,9 +50,12 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 | Turquoise on soft white | 1.5 | **no**, not used |
 
 ## 4. Type
-- All text on the site uses **Playwrite NZ**, a joined handwriting font (CEQ chose it, 25 December 2026). Use the plain version, not "Playwrite NZ Guides", which prints handwriting guide lines behind every word.
-- Headings use weight 300 and text uses 400, the heaviest there is. Nothing goes below 14px, and text needs a line height of about 1.75.
-- The quote on the camera lens stays in **Newsreader**. Text inside images and logos is left as drawn.
+- **Handwriting is for Ashli's voice, plain type is for facts** (CEQ approved this, 27 December 2026).
+- **Playwrite NZ**, a joined handwriting font: headings, prompts, stories, menus and buttons. Use the plain version, not "Playwrite NZ Guides", which prints handwriting guide lines behind every word.
+- **Newsreader**: crisis and helpline numbers, forms and consent, "What it is not", credentials, references, the privacy policy, the footer, and the quote on the camera lens. Text inside images and logos is left as drawn.
+- Playwrite NZ stops at weight 400 and has no italic: never set it bold, italic, in capitals or with letter spacing. Large headings use weight 300, small headings and text use 400.
+- Nothing goes below 16px. Handwriting needs a line height of about 1.75, Newsreader about 1.5.
+- Form fields and outlined buttons use the `--field` colour, so their edges can be seen (at least 3:1 contrast).
 - Both fonts are self-hosted, free (SIL OFL) and cover all five languages.
 - Use sentence case, and always write "Therapeutic Photography" with capitals.
 
