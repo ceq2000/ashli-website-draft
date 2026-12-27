@@ -25,9 +25,16 @@
 <section class="band page-top fit full" id="about" style="border-top:0">
   <div class="wrap">
     <div class="two">
-    <div>
-      <h1 data-i18n="nav_about">About Me</h1>
+    <div class="who">
+      <img src="img/ashli.jpg" data-i18n-alt="a_ashli" alt="Portrait of Ashli Sartorelli, laughing, in black and white." width="720" height="720">
       <p class="wk name">Ashli Sartorelli</p>
+      <nav data-i18n-aria-label="l_onpage" aria-label="On this page">
+        <a href="#work"><span data-i18n="photos">Photographs</span></a>
+        <a href="#puzzle"><span data-i18n="puzzle">Collage puzzle</span></a>
+      </nav>
+    </div>
+    <div class="story">
+      <h1 data-i18n="nav_about">About Me</h1>
       <p data-i18n="about1">A counsellor with a master's in counseling from Webster University Geneva, a fine art portrait photographer and a meditation teacher. My Image brings the three together.</p>
       <p data-i18n="about4">Ever since I was a child, I felt at home in the studio, because I could control the background, the lighting and the subject. I projected my feelings and emotions into the model or the composition of the photograph: it was my way of expressing myself. I would lose track of time. It was like my personal therapy, a way of expressing myself without having to use language.</p>
       <p data-i18n="about2">A photograph holds still what we felt for only a moment. When we look at it again, we see what we chose to frame, what we left out, and details we didn't notice at the time. The image becomes a quiet mirror: it shows us something about ourselves from a little distance, without judgement. That distance is what makes reflection possible. We return to the feeling in the body, and slowly the words arrive.</p>
@@ -68,16 +75,16 @@
   </div>
 </section>
 
-<section class="band full" id="puzzle" data-i18n-aria-label="c_label" aria-label="Collage puzzle of twelve photographs by Ashli Sartorelli">
+<section class="band full" id="puzzle" data-i18n-aria-label="c_label" aria-label="Collage puzzle of eleven photographs by Ashli Sartorelli">
   <div class="wrap">
     <div class="collage" id="collage">
-      <div class="board" id="board" role="group" data-i18n-aria-label="c_label" aria-label="Collage puzzle of twelve photographs by Ashli Sartorelli"></div>
+      <div class="board" id="board" role="group" data-i18n-aria-label="c_label" aria-label="Collage puzzle of eleven photographs by Ashli Sartorelli"></div>
       <div class="cbar">
         <p id="cmsg" role="status"></p>
         <div><button class="ghost" id="cshuffle" type="button" data-i18n="c_shuffle">Shuffle</button><button class="ghost" id="csolve" type="button" data-i18n="c_solve">Show the collage</button></div>
       </div>
     </div>
-    <noscript><style>.collage{display:none}</style><figure class="portrait"><img src="img/ashli.jpg" alt="Portrait of Ashli Sartorelli, laughing, in black and white." width="1600" height="899"></figure></noscript>
+    <noscript><style>#puzzle{display:none!important}</style></noscript>
   </div>
 </section>
 </main>

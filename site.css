@@ -102,8 +102,6 @@ body>footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--sof
 @media(max-width:420px){.four{grid-template-columns:minmax(0,1fr)}}
 nav.main a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:6px;text-decoration-thickness:1px}
 .page-top{padding-top:clamp(40px,7vw,88px)}
-.portrait{margin:0 0 clamp(32px,5vw,56px)}
-.portrait img{width:100%;height:auto}
 .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 form.cf{display:grid;gap:16px;margin-top:8px}
 form.cf label{display:grid;gap:6px;font:17px/1.5 var(--plain)}
@@ -157,10 +155,15 @@ ol.path li small{display:block;font:400 16px var(--hand);color:var(--soft);margi
 .board path{fill:none;vector-effect:non-scaling-stroke}
 .board .seam{stroke:#F4F2EF;stroke-width:1.5}
 .board .ring{stroke:transparent;stroke-width:4}
+.board .paper{fill:none}
+.board .blank .paper{fill:#fff}
+.board .blank .seam{stroke:#85807A}
 .board button:hover .ring{stroke:#F4F2EF}
+.board .blank:hover .ring{stroke:#85807A}
 .board button:hover,.board button:focus-visible{z-index:1}
 .board button:focus-visible{outline:none}
 .board button:focus-visible .ring,.board button[aria-pressed=true] .ring{stroke:#D4848F}
+.board .blank:focus-visible .ring,.board .blank[aria-pressed=true] .ring{stroke:#7B1E2B}
 .board button[aria-pressed=true]{z-index:2}
 .cbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:12px}
 .cbar p{margin:0;font-size:16px;color:var(--soft)}
@@ -216,7 +219,6 @@ h3.gap{margin-top:32px}
 }
 .pair{margin-top:48px}
 .sess{margin-bottom:24px}
-.wk.name{margin:-6px 0 20px}
 @media(min-width:1000px){
   /* Books and Other projects: title and subtitle on one line, drawings sized to the space left */
   .fit .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px}
@@ -252,6 +254,14 @@ h3.gap{margin-top:32px}
 /* About Me: three sections, each filling one screen: her story, the photographs (carousel), the collage puzzle */
 section.full{display:grid;align-items:center}
 section.full>.wrap{width:100%}
+/* Ashli's portrait, with links to the other two sections */
+.who img{width:100%}
+.who .name{margin:12px 0 4px;color:var(--ink);font-size:18px}
+.who nav{display:grid}
+.who nav a{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-underline-offset:5px;text-decoration-color:var(--accent-edge);text-decoration-thickness:1px}
+.who nav a::after{content:"↓"/"";font-family:var(--plain);color:var(--accent-ink)}
+@media(max-width:999px){.who{max-width:420px}}
+html:has(#puzzle){scroll-padding-top:58px}
 #work,#puzzle{min-height:calc(100svh - 59px);padding:28px 0}
 #work .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px;margin-bottom:16px}
 #work .head h2,#work .head p{margin:0}
@@ -273,19 +283,23 @@ html:not(.js) .sbar{display:none}
   #work .head h2{font-size:clamp(32px,2.9vw,40px)}
   .slides figure{height:max(300px,calc(100svh - 246px))}
   .slides img{max-height:max(300px,calc(100svh - 246px))}
-  #about{--t:clamp(16px,min(1.9svh,1.3vw),21px);min-height:calc(100svh - 59px)}
-  #about:lang(en){--t:clamp(16px,min(2.05svh,1.4vw),22px)}/* English is the shortest text */
-  #about .two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,5vw,64px);align-items:center}
-  #about h1{font-size:clamp(34px,5.4svh,54px)}
-  #about p{font-size:var(--t);line-height:1.6;margin-bottom:.7em}
-  #about .facts li{font-size:calc(var(--t) + 1px);line-height:1.4;padding:.5em 0}
-  #about .facts li span{font-size:max(16px,calc(var(--t) - 1px))}
+  /* Comfortable spacing comes first: a very small window scrolls a little rather than squeezing the text */
+  #about{--t:clamp(16px,min(1.9svh,1.3vw),20px);min-height:calc(100svh - 59px);padding:clamp(20px,calc(20svh - 134px),48px) 0}
+  /* Portrait, story and credentials side by side; the page is a little wider to keep the text roomy */
+  body:has(#about) .wrap{max-width:1360px}
+  #about .two{grid-template-columns:clamp(170px,16.5vw,250px) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,3.6vw,56px)}
+  #about .who{margin:clamp(6px,1.4svh,14px) 0 0}
+  #about h1{margin:0 0 clamp(14px,2.2svh,28px)}
+  #about h1{font-size:clamp(36px,5svh,52px);line-height:1.2}
+  #about p{font-size:var(--t);line-height:1.7;margin-bottom:clamp(14px,2.1svh,24px)}
+  #about p:last-child,#about p:has(+.trnote[hidden]){margin-bottom:0}
+  #about .facts li{font-size:calc(var(--t) + 1px);line-height:1.4;padding:clamp(9px,1.35svh,15px) 0}
+  #about .facts li:first-child{border-top:0;padding-top:clamp(6px,1.4svh,14px)}
+  #about .facts li span{font-size:max(16px,calc(var(--t) - 1px));margin-top:2px}
 }
-@media(min-width:1000px) and (max-height:800px){
-  #about{padding:12px 0}
-  #about .two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,3.4vw,48px)}
-  #about h1,#about .name{display:inline-block;margin:0 16px 4px 0}
-  #about h1{font-size:34px}
-  #about p{line-height:1.5;margin-bottom:7px}
-  #about .facts li{font-size:16px;line-height:1.3;padding:4px 0}
+/* The puzzle on a computer: six pieces across and two down, so it uses the width of the window */
+@media(min-width:1000px){
+  .board{--cols:6;--rows:2}
+  body #puzzle>.wrap{max-width:none}
+  #puzzle .collage{max-width:min(1800px,calc((100svh - 190px)*3))}
 }
