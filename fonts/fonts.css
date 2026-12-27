@@ -1,7 +1,7 @@
 /* Self-hosted fonts (SIL Open Font License), served from this site so no visitor data goes to Google.
-   Playwrite NZ (the plain version, without the handwriting guide lines) is Ashli's voice: headings, prompts, stories, buttons.
-   It stops at weight 400 and has no italic, so never ask it for bold or italic.
-   Newsreader is for facts (safety, forms, references, privacy) and the quote on the camera lens. */
+   Newsreader is for reading: text, headings, menus, buttons, forms.
+   Playwrite NZ (the plain version, without the handwriting guide lines) is for a few words at a time: site name, page titles, prompts, the visitor's word, Ashli's signature.
+   It stops at weight 400 and has no italic, so never ask it for bold or italic. */
 /* latin-ext */
 @font-face {
   font-family: 'Playwrite NZ';

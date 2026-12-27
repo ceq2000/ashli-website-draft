@@ -50,11 +50,12 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 | Turquoise on soft white | 1.5 | **no**, not used |
 
 ## 4. Type
-- **Handwriting is for Ashli's voice, plain type is for facts** (CEQ approved this, 27 December 2026).
-- **Playwrite NZ**, a joined handwriting font: headings, prompts, stories, menus and buttons. Use the plain version, not "Playwrite NZ Guides", which prints handwriting guide lines behind every word.
-- **Newsreader**: crisis and helpline numbers, forms and consent, "What it is not", credentials, references, the privacy policy, the footer, and the quote on the camera lens. Text inside images and logos is left as drawn.
-- Playwrite NZ stops at weight 400 and has no italic: never set it bold, italic, in capitals or with letter spacing. Large headings use weight 300, small headings and text use 400.
-- Nothing goes below 16px. Handwriting needs a line height of about 1.75, Newsreader about 1.5.
+- **Plain type is for reading, handwriting is for a few words that someone says or writes.** (27 December 2026, after Ashli found whole pages of handwriting tiring on a phone.)
+- **Playwrite NZ**, a joined handwriting font, only for: the site name in the header, page titles, the question or prompt in each practice step, the visitor's own word, and Ashli's name as a signature. Use the plain version, not "Playwrite NZ Guides", which prints handwriting guide lines behind every word.
+- **Newsreader** for everything else: paragraphs, section and card headings, menus, buttons, notes, forms, crisis and helpline numbers, credentials, references, the privacy policy, the footer, and the quote on the camera lens. Longer quotes by Ashli are in Newsreader italic with her name in handwriting below. Text inside images and logos is left as drawn.
+- **The limit**: about 12 words and three lines of handwriting at a time, and one place per phone screen (a prompt and its answer count as one; the header does not count). Never for anything people tap, for facts, or for safety, privacy or consent.
+- Playwrite NZ is set at weight 400. It has nothing heavier and no italic: never set it bold, italic, in capitals or with letter spacing. Newsreader is 400 for text and 500 for headings and buttons.
+- Nothing goes below 16px. Running text on a phone is 18px with a line height of 1.6, in the full text colour; grey is for notes and short supporting lines.
 - Form fields and outlined buttons use the `--field` colour, so their edges can be seen (at least 3:1 contrast).
 - Both fonts are self-hosted, free (SIL OFL) and cover all five languages.
 - Use sentence case, and always write "Therapeutic Photography" with capitals.
