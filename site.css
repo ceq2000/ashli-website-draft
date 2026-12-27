@@ -166,6 +166,9 @@ ol.path li small{display:block;font:400 16px var(--hand);color:var(--soft);margi
 .board .ring{stroke:transparent;stroke-width:4}
 .board .paper{fill:none}
 .board .blank .paper{fill:#fff}
+.board button{container-type:inline-size}
+.board .q{position:absolute;inset:0;display:grid;place-content:center;padding:0 12cqi;text-align:center;text-wrap:balance;pointer-events:none;color:#1A1A1A;font:400 max(min(5px + 7.6cqi,8px + 5.2cqi),9.2cqi)/1.2 var(--plain);letter-spacing:-.01em}
+@container(max-width:170px){.board .q br{display:none}}
 .board .blank .seam{stroke:#85807A}
 .board button:hover .ring{stroke:#F4F2EF}
 .board .blank:hover .ring{stroke:#85807A}
