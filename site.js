@@ -15,7 +15,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     js_su_err:'Sorry, your address could not be saved. Please try again later.',js_su_req:'Please enter a valid email address.',
     js_soon:'soon',js_now:'this week',js_back:'Welcome back. Your word this week: “{w}”.',js_back2:'Welcome back. Last time your word was “{w}”. Here is a new image.',
     js_cf_ok:'Thank you. Your message has been sent, and Ashli will reply by email.',js_cf_err:'Sorry, the message could not be sent. Please try again later.',js_cf_off:'The contact form is not connected yet, so nothing was sent.',js_cf_req:'Please fill in your name, a valid email address and a message, and tick the box.',
-    js_s_count:'{n} of {m}',js_c_hint:'Choose two pieces to swap them.',js_c_sel:'Now choose the piece to swap it with.',js_c_count:'{n} of 12 pieces in place',js_c_done:'The collage is complete.',js_c_pos:'Position {n}: {x}',a_ashli:'Ashli Sartorelli, laughing',c_back:'A curved back',c_hand_side:'A hand holding a waist',c_pinch:'Fingers pinching the skin of an arm',c_net_hands:'Clasped hands in net gloves',c_net_arm:'A raised arm in a net glove',c_hair_hand:'A hand below blonde hair',c_cupped_hands:'Two cupped hands',c_arm:'An arm in light',c_elbow:'A bent arm',c_hand_grass:'A hand and dry grass',c_forearms:'Two forearms side by side'};
+    js_s_count:'{n} of {m}',js_c_hint:'Choose two pieces to swap them.',js_c_sel:'Now choose the piece to swap it with.',js_c_count:'{n} of 12 pieces in place',js_c_done:'The collage is complete.',js_c_pos:'Position {n}: {x}',c_quote:'A white piece',c_back:'A curved back',c_hand_side:'A hand holding a waist',c_pinch:'Fingers pinching the skin of an arm',c_net_hands:'Clasped hands in net gloves',c_net_arm:'A raised arm in a net glove',c_hair_hand:'A hand below blonde hair',c_cupped_hands:'Two cupped hands',c_arm:'An arm in light',c_elbow:'A bent arm',c_hand_grass:'A hand and dry grass',c_forearms:'Two forearms side by side'};
   let lang='en';
   // The teens page (body data-tone="teen") may override a message with a "t_" key, e.g. tu/du in FR/DE.
   const TEEN=document.body.dataset.tone==='teen';
@@ -43,7 +43,8 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     b.textContent=t;b.hidden=!t;
   };
   // Collage puzzle (About Me only): choose two pieces to swap them. PIECES is the finished order.
-  const PIECES=['back','hair-hand','elbow','net-hands','hand-grass','ashli','cupped-hands','arm','pinch','net-arm','forearms','hand-side'];
+  // 'quote' is a plain white piece with no photograph, kept free for a quote.
+  const PIECES=['back','hair-hand','elbow','net-hands','hand-grass','quote','cupped-hands','arm','pinch','net-arm','forearms','hand-side'];
   const board=$('#board'),U=300,NS='http://www.w3.org/2000/svg';
   let order=PIECES.map((_,i)=>i),picked=null,touched=false;
   // One shared edge from a to b, with a tab on the side given by sign.
@@ -62,15 +63,16 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     const C=+getComputedStyle(board).getPropertyValue('--cols'),R=PIECES.length/C;
     board.innerHTML=PIECES.map((_,i)=>{
       const c=i%C,r=Math.floor(i/C),d=piecePath(c,r,C,R);
-      return `<button type="button" style="left:${c*100/C}%;top:${r*100/R}%"><svg viewBox="0 0 ${U} ${U}" aria-hidden="true"><clipPath id="cp${i}"><path d="${d}"/></clipPath><image x="-34" y="-34" width="368" height="368" clip-path="url(#cp${i})"/><path class="seam" d="${d}"/><path class="ring" d="${d}"/></svg></button>`;
+      return `<button type="button" style="left:${c*100/C}%;top:${r*100/R}%"><svg viewBox="0 0 ${U} ${U}" aria-hidden="true"><clipPath id="cp${i}"><path d="${d}"/></clipPath><rect class="paper" x="-34" y="-34" width="368" height="368" clip-path="url(#cp${i})"/><image x="-34" y="-34" width="368" height="368" clip-path="url(#cp${i})"/><path class="seam" d="${d}"/><path class="ring" d="${d}"/></svg></button>`;
     }).join('');
   };
   const renderCollage=()=>{
     if(!board)return;
     [...board.children].forEach((b,i)=>{
       const name=PIECES[order[i]],src=`img/collage/${name}.jpg`,img=b.querySelector('image');
-      if(img.getAttribute('href')!==src)img.setAttribute('href',src);
-      b.setAttribute('aria-label',T('js_c_pos').replace('{n}',i+1).replace('{x}',T(name==='ashli'?'a_ashli':'c_'+name.replace('-','_'))));
+      b.classList.toggle('blank',name==='quote');
+      if(name==='quote')img.removeAttribute('href');else if(img.getAttribute('href')!==src)img.setAttribute('href',src);
+      b.setAttribute('aria-label',T('js_c_pos').replace('{n}',i+1).replace('{x}',T('c_'+name.replace('-','_'))));
       b.setAttribute('aria-pressed',picked===i);
     });
     const n=order.filter((v,i)=>v===i).length;
@@ -78,7 +80,8 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
   };
   if(board){
     buildCollage();
-    matchMedia('(max-width:600px)').addEventListener('change',()=>{buildCollage();renderCollage()});
+    // The grid changes at these widths (--cols and --rows in site.css)
+    ['(max-width:600px)','(min-width:1000px)'].forEach(q=>matchMedia(q).addEventListener('change',()=>{buildCollage();renderCollage()}));
     board.addEventListener('click',e=>{
       const b=e.target.closest('button');if(!b)return;
       const i=[...board.children].indexOf(b);

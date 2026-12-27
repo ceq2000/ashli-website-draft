@@ -35,7 +35,7 @@ it: {
   // Photographs carousel on About Me
   s_prev: 'Precedente', s_next: 'Successiva', js_s_count: '{n} di {m}',
   // Collage puzzle on About Me
-  c_label: 'Collage puzzle di dodici fotografie di Ashli Sartorelli',
+  c_label: 'Collage puzzle di undici fotografie di Ashli Sartorelli',
   c_shuffle: 'Mescola',
   c_solve: 'Mostra il collage',
   js_c_hint: 'Scegli due pezzi per scambiarli.',
@@ -54,7 +54,7 @@ it: {
   c_elbow: 'Un braccio piegato',
   c_hand_grass: 'Una mano e dell\'erba secca',
   c_forearms: 'Due avambracci affiancati',
-  a_ashli: 'Ritratto di Ashli Sartorelli che ride, in bianco e nero.',
+  c_quote: 'Una tessera bianca',
   nav_contact: 'Contatti',
   nav_projects: 'Altri progetti', projp: 'Altre cose che Ashli crea, accanto alla fotografia.', a_maze: 'Disegno di un labirinto rotondo',
   deadends: 'Un libro di rompicapi: 80 labirinti di ogni forma, da insidiosi a diabolici. <a href="https://www.amazon.com/dp/B0HXHMTTBT" rel="noopener">Vedi su Amazon</a>.',
@@ -205,7 +205,7 @@ es: {
   // Photographs carousel on About Me
   s_prev: 'Anterior', s_next: 'Siguiente', js_s_count: '{n} de {m}',
   // Collage puzzle on About Me
-  c_label: 'Collage rompecabezas de doce fotografías de Ashli Sartorelli',
+  c_label: 'Collage rompecabezas de once fotografías de Ashli Sartorelli',
   c_shuffle: 'Mezclar',
   c_solve: 'Mostrar el collage',
   js_c_hint: 'Elige dos piezas para intercambiarlas.',
@@ -224,7 +224,7 @@ es: {
   c_elbow: 'Un brazo doblado',
   c_hand_grass: 'Una mano y hierba seca',
   c_forearms: 'Dos antebrazos juntos',
-  a_ashli: 'Retrato de Ashli Sartorelli riendo, en blanco y negro.',
+  c_quote: 'Una pieza blanca',
   nav_contact: 'Contacto',
   nav_projects: 'Otros proyectos', projp: 'Más cosas que crea Ashli, además de la fotografía.', a_maze: 'Dibujo de un laberinto redondo',
   deadends: 'Un libro de pasatiempos: 80 laberintos de todas las formas, de difíciles a endiablados. <a href="https://www.amazon.com/dp/B0HXHMTTBT" rel="noopener">Ver en Amazon</a>.',
@@ -375,7 +375,7 @@ fr: {
   // Photographs carousel on About Me
   s_prev: 'Précédente', s_next: 'Suivante', js_s_count: '{n} sur {m}',
   // Collage puzzle on About Me
-  c_label: 'Collage puzzle de douze photographies d\'Ashli Sartorelli',
+  c_label: 'Collage puzzle de onze photographies d\'Ashli Sartorelli',
   c_shuffle: 'Mélanger',
   c_solve: 'Montrer le collage',
   js_c_hint: 'Choisissez deux pièces pour les échanger.',
@@ -394,7 +394,7 @@ fr: {
   c_elbow: 'Un bras plié',
   c_hand_grass: 'Une main et des herbes sèches',
   c_forearms: 'Deux avant-bras côte à côte',
-  a_ashli: 'Portrait d\'Ashli Sartorelli qui rit, en noir et blanc.',
+  c_quote: 'Une pièce blanche',
   nav_contact: 'Contact',
   nav_projects: 'Autres projets', projp: 'D’autres créations d’Ashli, à côté de la photographie.', a_maze: 'Dessin d’un labyrinthe rond',
   deadends: 'Un livre de jeux : 80 labyrinthes de toutes les formes, de difficiles à diaboliques. <a href="https://www.amazon.com/dp/B0HXHMTTBT" rel="noopener">Voir sur Amazon</a>.',
@@ -549,7 +549,7 @@ de: {
   // Photographs carousel on About Me
   s_prev: 'Zurück', s_next: 'Weiter', js_s_count: '{n} von {m}',
   // Collage puzzle on About Me
-  c_label: 'Collage-Puzzle aus zwölf Fotografien von Ashli Sartorelli',
+  c_label: 'Collage-Puzzle aus elf Fotografien von Ashli Sartorelli',
   c_shuffle: 'Mischen',
   c_solve: 'Collage zeigen',
   js_c_hint: 'Wählen Sie zwei Teile, um sie zu tauschen.',
@@ -568,7 +568,7 @@ de: {
   c_elbow: 'Ein gebeugter Arm',
   c_hand_grass: 'Eine Hand und trockenes Gras',
   c_forearms: 'Zwei Unterarme nebeneinander',
-  a_ashli: 'Porträt von Ashli Sartorelli, lachend, in Schwarz-Weiß.',
+  c_quote: 'Ein weißes Teil',
   nav_contact: 'Kontakt',
   nav_projects: 'Weitere Projekte', projp: 'Was Ashli neben der Fotografie noch gestaltet.', a_maze: 'Zeichnung eines runden Labyrinths',
   deadends: 'Ein Rätselbuch: 80 Labyrinthe in allen Formen, von knifflig bis teuflisch. <a href="https://www.amazon.com/dp/B0HXHMTTBT" rel="noopener">Bei Amazon ansehen</a>.',
