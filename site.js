@@ -1,4 +1,4 @@
-// My Image: shared script for every page (language, weekly practice, forms).
+// Imago Methods: shared script for every page (language, weekly practice, forms).
 // Contact form and sign-ups (weekly reminder, app waitlist): saved in the Supabase project "My Image (Ashli)" in Zurich (eu-central-2).
 // The publishable key is meant to be public; row level security only lets visitors insert, never read.
 const SUPABASE_URL = 'https://nyrvakurkldvecfixeel.supabase.co';
@@ -159,7 +159,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
       x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
       try{c.toBlob(bl=>{
         const u=URL.createObjectURL(bl);$('#prev').src=u;
-        const a=document.createElement('a');a.href=u;a.download=`my-image-week-${WEEK}-${phone?'phone':'computer'}.jpg`;document.body.appendChild(a);a.click();a.remove();
+        const a=document.createElement('a');a.href=u;a.download=`imago-methods-week-${WEEK}-${phone?'phone':'computer'}.jpg`;document.body.appendChild(a);a.click();a.remove();
         $('#dlmsg').textContent=T('js_dl');
       },'image/jpeg',.92)}catch(err){$('#dlmsg').textContent=T('js_dl2')}
     }));

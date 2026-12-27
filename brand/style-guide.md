@@ -1,6 +1,6 @@
-# My Image style guide (draft 3, 13 December 2026)
+# Imago Methods style guide (draft 3, 13 December 2026)
 
-This guide covers the website, the app, social posts, video covers and email. It builds on Ashli's PDF "Colour palettes". The PDF was made under the old name, but everything public says **My Image**, never "Imago" or "Imago Methods".
+This guide covers the website, the app, social posts, video covers and email. It builds on Ashli's PDF "Colour palettes". Everything public says **Imago Methods**, in full, never "Imago" alone and no longer "My Image" (changed 27 December 2026).
 
 Visual version: https://claude.ai/artifact/HAhpGuiXts6zm3FCKMxsVx
 
@@ -78,7 +78,7 @@ History: Stone and sage with Night practice came first. Ashli felt its blue-blac
 - Keep the "What it is not" list visible (not diagnosis, nobody interprets your photos, not a class, not therapy). This is a permanent rule.
 
 **Don't**
-- Don't use "Imago" or "Imago Methods" anywhere public.
+- Don't use "Imago" alone, or the earlier name "My Image", anywhere public.
 - Don't use blue or turquoise.
 - Don't put burgundy text on black.
 - Don't use gradients.
@@ -90,8 +90,8 @@ Black line drawings, kept as originals in `brand/artwork/` (duplicates removed).
 - Book logos: `logo-look-closer`, `logo-colour-what-you-feel` (on the Books page; Look Closer also on Home).
 - Meditations: `moon-sleeper-lotus` (Books page and Home), `moon-sleeper`.
 - Colouring and art: `lotus-pencil-heart`, `heart-palette`, `heart-sunflower`. Kids' books: `kids-magnifier-ladybird`.
-- My Image mark candidates: `butterfly-figure-solid`, `butterfly-figure-outline` (and `-2`), `lotus-figure`, `magnifier-butterfly`, `butterfly-ripple`.
+- Imago Methods mark candidates: `butterfly-figure-solid`, `butterfly-figure-outline` (and `-2`), `lotus-figure`, `magnifier-butterfly`, `butterfly-ripple`.
 
 ## 8. Still open
-1. Logo: Ashli sent her drawings (13 Dec, now in `brand/artwork/`). Candidates for the My Image mark: butterfly figure solid, butterfly figure outline, lotus figure, butterfly in a magnifier. The ripple "i" was drawn for Imago Methods. Or use the name alone as a wordmark.
+1. Logo: Ashli sent her drawings (13 Dec, now in `brand/artwork/`). Candidates for the Imago Methods mark: butterfly figure solid, butterfly figure outline, lotus figure, butterfly in a magnifier. The ripple "i" was drawn for Imago Methods. Or use the name alone as a wordmark.
 2. Spelling: the colouring book logo says "Color What You Feel"; the site says "Colour". Pick one.
