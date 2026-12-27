@@ -125,15 +125,17 @@
     <div class="remind">
       <div>
         <h3 data-i18n="remh">A reminder when the new image is live</h3>
-        <p style="color:var(--soft)" data-i18n="remp">One short email a week, in your language. Nothing else, and you can stop it any time.</p>
+        <p style="color:var(--soft)" data-i18n="remp">One short email a week, in your language, and a note when sessions with Ashli open. You can stop it any time.</p>
       </div>
       <div>
-        <form class="row" id="rf">
-          <input type="email" id="re" data-i18n-placeholder="ph_email" required placeholder="Email address" aria-label="Email address">
-          <select aria-label="Language"><option>English</option><option>Italiano</option><option>Español</option><option>Français</option><option>Deutsch</option></select>
+        <form class="row" id="rf" novalidate>
+          <input type="email" id="re" name="email" autocomplete="email" maxlength="200" data-i18n-placeholder="ph_email" data-i18n-aria-label="ph_email" required placeholder="Email address" aria-label="Email address">
+          <select name="maillang" aria-label="Language of the emails" data-i18n-aria-label="l_maillang"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="go" type="submit" style="margin-top:0" data-i18n="remind">Remind me</button>
         </form>
-        <p class="ok" id="rmsg"></p>
+        <p class="ok" id="rmsg" role="status"></p>
+        <p class="cf-note" data-i18n="signnote">By signing up you agree that your email address and language are stored on Supabase servers in Zurich, Switzerland, and used only for this, as described in the <a href="privacy.html">privacy policy</a>. For ages 16 and over. To be taken off the list, <a href="contact.html">write to Ashli</a>.</p>
       </div>
     </div>
   </div>

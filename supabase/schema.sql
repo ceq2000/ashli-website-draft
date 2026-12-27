@@ -18,7 +18,8 @@ grant insert (name, email, message, lang, consent) on public.contact_messages to
 create policy "visitors can send a message" on public.contact_messages
   for insert to anon with check (consent = true);
 
--- Reminder and app waitlist sign-ups: ready, but switched OFF (no insert policy, no grants yet).
+-- Reminder and app waitlist sign-ups: switched on 2026-12-27 (migration "subscriber_sign_up").
+-- Visitors cannot read or write the table; the site calls the sign_up function below.
 create table public.subscribers (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -30,9 +31,16 @@ create table public.subscribers (
 );
 alter table public.subscribers enable row level security;
 revoke all on public.subscribers from anon, authenticated;
--- To switch on later:
---   grant insert (email, list, lang, consent) on public.subscribers to anon;
---   create policy "visitors can sign up" on public.subscribers for insert to anon with check (consent = true);
+
+-- One function for sign-ups, so the public API never reveals whether an address is already on a list.
+create function public.sign_up(p_email text, p_list text, p_lang text, p_consent boolean)
+returns void language sql security definer set search_path = '' as $$
+  insert into public.subscribers (email, list, lang, consent)
+  values (lower(btrim(p_email)), p_list, p_lang, p_consent)
+  on conflict (email, list) do update set lang = excluded.lang;
+$$;
+revoke all on function public.sign_up(text, text, text, boolean) from public, anon, authenticated;
+grant execute on function public.sign_up(text, text, text, boolean) to anon;
 
 -- Retention: contact messages are deleted after 12 months (daily at 03:00 UTC).
 create extension if not exists pg_cron;

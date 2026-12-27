@@ -1,5 +1,5 @@
 // My Image: shared script for every page (language, weekly practice, forms).
-// Contact form: messages go to the Supabase project "My Image (Ashli)" in Zurich (eu-central-2).
+// Contact form and sign-ups (weekly reminder, app waitlist): saved in the Supabase project "My Image (Ashli)" in Zurich (eu-central-2).
 // The publishable key is meant to be public; row level security only lets visitors insert, never read.
 const SUPABASE_URL = 'https://nyrvakurkldvecfixeel.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
@@ -11,7 +11,8 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
   document.querySelectorAll('[data-i18n]').forEach(e=>orig.set(e,e.innerHTML));
   const ATTRS=['alt','placeholder','aria-label'];
   ATTRS.forEach(a=>document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{e._o=e._o||{};e._o[a]=e.getAttribute(a)}));
-  const EN={js_week:'Week',js_dl:"If the download didn't start, press and hold (or right-click) the image on the left and save it.",js_dl2:'Press and hold (or right-click) the image on the left and save it.',js_rem:'Draft only: nothing is saved yet. Once it is live, you will get one email a week.',js_app:'Draft only: nothing is saved yet.',
+  const EN={js_week:'Week',js_dl:"If the download didn't start, press and hold (or right-click) the image on the left and save it.",js_dl2:'Press and hold (or right-click) the image on the left and save it.',js_rem:'Thank you, your address is saved. The weekly emails have not started yet: before the first one, we will ask you to confirm.',js_app:'Thank you, you are on the waitlist. We will write to you when the app opens.',
+    js_su_err:'Sorry, your address could not be saved. Please try again later.',js_su_req:'Please enter a valid email address.',
     js_soon:'soon',js_now:'this week',js_back:'Welcome back. Your word this week: “{w}”.',js_back2:'Welcome back. Last time your word was “{w}”. Here is a new image.',
     js_cf_ok:'Thank you. Your message has been sent, and Ashli will reply by email.',js_cf_err:'Sorry, the message could not be sent. Please try again later.',js_cf_off:'The contact form is not connected yet, so nothing was sent.',js_cf_req:'Please fill in your name, a valid email address and a message, and tick the box.',
     js_c_hint:'Choose two pieces to swap them.',js_c_sel:'Now choose the piece to swap it with.',js_c_count:'{n} of 12 pieces in place',js_c_done:'The collage is complete.',js_c_pos:'Position {n}: {x}',a_ashli:'Ashli Sartorelli, laughing',c_back:'A curved back',c_hand_side:'A hand holding a waist',c_pinch:'Fingers pinching the skin of an arm',c_net_hands:'Clasped hands in net gloves',c_net_arm:'A raised arm in a net glove',c_hair_hand:'A hand below blonde hair',c_cupped_hands:'Two cupped hands',c_arm:'An arm in light',c_elbow:'A bent arm',c_hand_grass:'A hand and dry grass',c_forearms:'Two forearms side by side'};
@@ -99,6 +100,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     orig.forEach((html,e)=>{const k=e.dataset.i18n;if(k==='trnote'){e.hidden=lang==='en';e.innerHTML=d[k]||'';return}e.innerHTML=(lang!=='en'&&d[k])||html});
     ATTRS.forEach(a=>document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{const k=e.getAttribute('data-i18n-'+a);e.setAttribute(a,(lang!=='en'&&d[k])||e._o[a])}));
     if($('#lang'))$('#lang').value=lang;
+    if($('#rf'))$('#rf').maillang.value=lang;
     try{localStorage.setItem('myimage.lang',lang)}catch(e){}
     if($('#keep')&&$('#keep').classList.contains('on'))renderWords();
     renderBack();renderCollage();
@@ -146,8 +148,28 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
       },'image/jpeg',.92)}catch(err){$('#dlmsg').textContent=T('js_dl2')}
     }));
   }
-  if($('#rf'))$('#rf').addEventListener('submit',e=>{e.preventDefault();$('#rmsg').textContent=T('js_rem')});
-  if($('#af'))$('#af').addEventListener('submit',e=>{e.preventDefault();$('#amsg').textContent=T('js_app')});
+  // Weekly reminder (home) and app waitlist (books). Each saves one address through the sign_up function,
+  // which gives the same answer whether or not the address was already on the list.
+  const signUp=(form,out,list,done)=>{
+    if(!form)return;
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!form.checkValidity()){out.textContent=T('js_su_req');return}
+      if(form._gotcha.value)return; // spam trap
+      const btn=form.querySelector('button[type=submit]');
+      btn.disabled=true;out.textContent='';
+      try{
+        const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/sign_up',{method:'POST',
+          headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
+          body:JSON.stringify({p_email:form.email.value.trim(),p_list:list,p_lang:form.maillang?form.maillang.value:lang,p_consent:true})});
+        if(r.ok){form.email.value='';out.textContent=T(done)}
+        else out.textContent=T((await r.json().catch(()=>({}))).code==='23514'?'js_su_req':'js_su_err'); // 23514: the database refused the address
+      }catch(err){out.textContent=T('js_su_err')}
+      btn.disabled=false;
+    });
+  };
+  signUp($('#rf'),$('#rmsg'),'reminder','js_rem');
+  signUp($('#af'),$('#amsg'),'waitlist','js_app');
 
   // Contact form (contact page only). Inserts one row into contact_messages.
   const cf=$('#cf');
