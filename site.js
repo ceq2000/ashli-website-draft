@@ -15,7 +15,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     js_su_err:'Sorry, your address could not be saved. Please try again later.',js_su_req:'Please enter a valid email address.',
     js_soon:'soon',js_now:'this week',js_back:'Welcome back. Your word this week: “{w}”.',js_back2:'Welcome back. Last time your word was “{w}”. Here is a new image.',
     js_cf_ok:'Thank you. Your message has been sent, and Ashli will reply by email.',js_cf_err:'Sorry, the message could not be sent. Please try again later.',js_cf_off:'The contact form is not connected yet, so nothing was sent.',js_cf_req:'Please fill in your name, a valid email address and a message, and tick the box.',
-    js_c_hint:'Choose two pieces to swap them.',js_c_sel:'Now choose the piece to swap it with.',js_c_count:'{n} of 12 pieces in place',js_c_done:'The collage is complete.',js_c_pos:'Position {n}: {x}',a_ashli:'Ashli Sartorelli, laughing',c_back:'A curved back',c_hand_side:'A hand holding a waist',c_pinch:'Fingers pinching the skin of an arm',c_net_hands:'Clasped hands in net gloves',c_net_arm:'A raised arm in a net glove',c_hair_hand:'A hand below blonde hair',c_cupped_hands:'Two cupped hands',c_arm:'An arm in light',c_elbow:'A bent arm',c_hand_grass:'A hand and dry grass',c_forearms:'Two forearms side by side'};
+    js_s_count:'{n} of {m}',js_c_hint:'Choose two pieces to swap them.',js_c_sel:'Now choose the piece to swap it with.',js_c_count:'{n} of 12 pieces in place',js_c_done:'The collage is complete.',js_c_pos:'Position {n}: {x}',a_ashli:'Ashli Sartorelli, laughing',c_back:'A curved back',c_hand_side:'A hand holding a waist',c_pinch:'Fingers pinching the skin of an arm',c_net_hands:'Clasped hands in net gloves',c_net_arm:'A raised arm in a net glove',c_hair_hand:'A hand below blonde hair',c_cupped_hands:'Two cupped hands',c_arm:'An arm in light',c_elbow:'A bent arm',c_hand_grass:'A hand and dry grass',c_forearms:'Two forearms side by side'};
   let lang='en';
   // The teens page (body data-tone="teen") may override a message with a "t_" key, e.g. tu/du in FR/DE.
   const TEEN=document.body.dataset.tone==='teen';
@@ -93,6 +93,19 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     });
     $('#csolve').addEventListener('click',()=>{order=PIECES.map((_,i)=>i);picked=null;touched=true;renderCollage()});
   }
+  // Photographs carousel (About Me): the strip scrolls by itself; the buttons move it and go round at the ends.
+  const slides=$('#slides');
+  let at=0;
+  const renderSlide=()=>{if(slides)$('#scount').textContent=T('js_s_count').replace('{n}',at+1).replace('{m}',slides.children.length)};
+  if(slides){
+    let t;
+    const go=d=>{at=(at+d+slides.children.length)%slides.children.length;slides.scrollTo({left:at*slides.clientWidth});renderSlide()};
+    $('#sprev').addEventListener('click',()=>go(-1));
+    $('#snext').addEventListener('click',()=>go(1));
+    slides.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{
+      const n=Math.round(slides.scrollLeft/slides.clientWidth);if(n!==at){at=n;renderSlide()}
+    },150)},{passive:true});
+  }
   const setLang=l=>{
     lang=LANGS.includes(l)?l:'en';
     const d=(window.I18N&&I18N[lang])||{};
@@ -103,7 +116,7 @@ const SUPABASE_KEY = 'sb_publishable_SNIQgh5xoURheI4xdl0MAA_K8JdsRld';
     if($('#rf'))$('#rf').maillang.value=lang;
     try{localStorage.setItem('myimage.lang',lang)}catch(e){}
     if($('#keep')&&$('#keep').classList.contains('on'))renderWords();
-    renderBack();renderCollage();
+    renderBack();renderCollage();renderSlide();
   };
 
   // Camera flash (home page only): one burst when the camera comes into view, and one per press.
