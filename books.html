@@ -39,8 +39,9 @@
       <div class="box">
         <h3 data-i18n="app">The My Image app</h3>
         <p style="margin:0 0 6px" data-i18n="appp">A private place for your own photographs and words. Join the waitlist to hear when it opens.</p>
-        <form class="row" id="af"><input type="email" required placeholder="Email address" data-i18n-placeholder="ph_email" aria-label="Email for the app waitlist"><button class="go" type="submit" style="margin-top:0" data-i18n="join">Join the waitlist</button></form>
-        <p class="ok" id="amsg"></p>
+        <form class="row" id="af" novalidate><input type="email" name="email" autocomplete="email" maxlength="200" required placeholder="Email address" data-i18n-placeholder="ph_email" aria-label="Email for the app waitlist"><button class="go" type="submit" style="margin-top:0" data-i18n="join">Join the waitlist</button><input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"></form>
+        <p class="ok" id="amsg" role="status"></p>
+        <p class="cf-note" data-i18n="signnote">By signing up you agree that your email address and language are stored on Supabase servers in Zurich, Switzerland, and used only for this, as described in the <a href="privacy.html">privacy policy</a>. For ages 16 and over. To be taken off the list, <a href="contact.html">write to Ashli</a>.</p>
       </div>
     </div>
   </div>
