@@ -32,6 +32,8 @@ it: {
   ctname: 'Il tuo nome',
   ctp: 'Domande sulla pratica settimanale, sui libri o sulle meditazioni? Scrivimi qui.',
   cth: 'Contattami',
+  // About Me: portrait and links to the other two sections
+  puzzle: 'Collage puzzle', l_onpage: 'In questa pagina', a_ashli: 'Ritratto di Ashli Sartorelli che ride, in bianco e nero.',
   // Photographs carousel on About Me
   s_prev: 'Precedente', s_next: 'Successiva', js_s_count: '{n} di {m}',
   // Collage puzzle on About Me
@@ -202,6 +204,8 @@ es: {
   ctname: 'Tu nombre',
   ctp: '¿Preguntas sobre la práctica semanal, los libros o las meditaciones? Escríbeme aquí.',
   cth: 'Contáctame',
+  // About Me: portrait and links to the other two sections
+  puzzle: 'Collage rompecabezas', l_onpage: 'En esta página', a_ashli: 'Retrato de Ashli Sartorelli riendo, en blanco y negro.',
   // Photographs carousel on About Me
   s_prev: 'Anterior', s_next: 'Siguiente', js_s_count: '{n} de {m}',
   // Collage puzzle on About Me
@@ -372,6 +376,8 @@ fr: {
   ctname: 'Votre nom',
   ctp: 'Des questions sur la pratique hebdomadaire, les livres ou les méditations ? Écrivez-moi ici.',
   cth: 'Me contacter',
+  // About Me: portrait and links to the other two sections
+  puzzle: 'Collage puzzle', l_onpage: 'Sur cette page', a_ashli: 'Portrait d\'Ashli Sartorelli qui rit, en noir et blanc.',
   // Photographs carousel on About Me
   s_prev: 'Précédente', s_next: 'Suivante', js_s_count: '{n} sur {m}',
   // Collage puzzle on About Me
@@ -546,6 +552,8 @@ de: {
   ctname: 'Ihr Name',
   ctp: 'Fragen zur wöchentlichen Praxis, zu den Büchern oder den Meditationen? Schreiben Sie mir hier.',
   cth: 'Kontakt',
+  // About Me: portrait and links to the other two sections
+  puzzle: 'Collage-Puzzle', l_onpage: 'Auf dieser Seite', a_ashli: 'Porträt von Ashli Sartorelli, lachend, in Schwarz-Weiß.',
   // Photographs carousel on About Me
   s_prev: 'Zurück', s_next: 'Weiter', js_s_count: '{n} von {m}',
   // Collage puzzle on About Me
