@@ -1,4 +1,4 @@
--- My Image: free email alert for new contact messages (Brevo, EU).
+-- Imago Methods: free email alert for new contact messages (Brevo, EU).
 -- Paste this whole file into the Supabase SQL editor:
 -- https://supabase.com/dashboard/project/nyrvakurkldvecfixeel/sql/new
 --
@@ -40,10 +40,10 @@ begin
     url := 'https://api.brevo.com/v3/smtp/email',
     headers := jsonb_build_object('api-key', api_key, 'content-type', 'application/json', 'accept', 'application/json'),
     body := jsonb_build_object(
-      'sender', jsonb_build_object('name', 'My Image website', 'email', sender),
+      'sender', jsonb_build_object('name', 'Imago Methods website', 'email', sender),
       'to', jsonb_build_array(jsonb_build_object('email', rcpt)),
-      'subject', 'New message on your My Image website',
-      'textContent', 'Someone wrote to you through the contact form on your My Image website.' || chr(10) || chr(10) ||
+      'subject', 'New message on your Imago Methods website',
+      'textContent', 'Someone wrote to you through the contact form on your Imago Methods website.' || chr(10) || chr(10) ||
         'Read it in Supabase: https://supabase.com/dashboard/project/nyrvakurkldvecfixeel/editor (Table editor, then contact_messages).' || chr(10) || chr(10) ||
         'For privacy, this email does not include the message or who sent it.'
     )

@@ -1,6 +1,6 @@
 # Ashli's website draft
 
-Draft v3 of Ashli Sartorelli's My Image website, built around a weekly photograph and the Look, Feel, Snap, Reflect practice. Plain static HTML: index.html plus photos in img/. teens.html is the QR page printed in the teens book (www.imagomethods.com/teens, mapped in vercel.json). Vercel deploys it with no build step.
+Draft v3 of Ashli Sartorelli's Imago Methods website, built around a weekly photograph and the Look, Feel, Snap, Reflect practice. Plain static HTML: index.html plus photos in img/. teens.html is the QR page printed in the teens book (www.imagomethods.com/teens, mapped in vercel.json). Vercel deploys it with no build step.
 
 The camera at the top of the home page is a 3D render made for this site, not one of Ashli's photographs. `brand/camera/render.py` draws it with Blender (`pip install bpy pillow numpy`), once with the flash off and once lit, and `brand/camera/finish.py` turns the two renders into `img/camera.jpg` and `img/camera-flash.jpg`:
 
