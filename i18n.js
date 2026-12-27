@@ -32,6 +32,8 @@ it: {
   ctname: 'Il tuo nome',
   ctp: 'Domande sulla pratica settimanale, sui libri o sulle meditazioni? Scrivimi qui.',
   cth: 'Contattami',
+  // Photographs carousel on About Me
+  s_prev: 'Precedente', s_next: 'Successiva', js_s_count: '{n} di {m}',
   // Collage puzzle on About Me
   c_label: 'Collage puzzle di dodici fotografie di Ashli Sartorelli',
   c_shuffle: 'Mescola',
@@ -200,6 +202,8 @@ es: {
   ctname: 'Tu nombre',
   ctp: '¿Preguntas sobre la práctica semanal, los libros o las meditaciones? Escríbeme aquí.',
   cth: 'Contáctame',
+  // Photographs carousel on About Me
+  s_prev: 'Anterior', s_next: 'Siguiente', js_s_count: '{n} de {m}',
   // Collage puzzle on About Me
   c_label: 'Collage rompecabezas de doce fotografías de Ashli Sartorelli',
   c_shuffle: 'Mezclar',
@@ -368,6 +372,8 @@ fr: {
   ctname: 'Votre nom',
   ctp: 'Des questions sur la pratique hebdomadaire, les livres ou les méditations ? Écrivez-moi ici.',
   cth: 'Me contacter',
+  // Photographs carousel on About Me
+  s_prev: 'Précédente', s_next: 'Suivante', js_s_count: '{n} sur {m}',
   // Collage puzzle on About Me
   c_label: 'Collage puzzle de douze photographies d\'Ashli Sartorelli',
   c_shuffle: 'Mélanger',
@@ -540,6 +546,8 @@ de: {
   ctname: 'Ihr Name',
   ctp: 'Fragen zur wöchentlichen Praxis, zu den Büchern oder den Meditationen? Schreiben Sie mir hier.',
   cth: 'Kontakt',
+  // Photographs carousel on About Me
+  s_prev: 'Zurück', s_next: 'Weiter', js_s_count: '{n} von {m}',
   // Collage puzzle on About Me
   c_label: 'Collage-Puzzle aus zwölf Fotografien von Ashli Sartorelli',
   c_shuffle: 'Mischen',
