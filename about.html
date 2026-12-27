@@ -22,7 +22,20 @@
 </header>
 
 <main id="top">
-<section class="band page-top fit full" id="about" style="border-top:0">
+<section class="band full" id="puzzle" style="border-top:0" data-i18n-aria-label="c_label" aria-label="Collage puzzle of eleven photographs by Ashli Sartorelli">
+  <div class="wrap">
+    <div class="collage" id="collage">
+      <div class="board" id="board" role="group" data-i18n-aria-label="c_label" aria-label="Collage puzzle of eleven photographs by Ashli Sartorelli"></div>
+      <div class="cbar">
+        <p id="cmsg" role="status"></p>
+        <div><button class="ghost" id="cshuffle" type="button" data-i18n="c_shuffle">Shuffle</button><button class="ghost" id="csolve" type="button" data-i18n="c_solve">Show the collage</button></div>
+      </div>
+    </div>
+    <noscript><style>#puzzle{display:none!important}</style></noscript>
+  </div>
+</section>
+
+<section class="band page-top fit full" id="about">
   <div class="wrap">
     <div class="two">
     <div>
@@ -65,19 +78,6 @@
       <p id="scount" role="status"></p>
       <button class="ghost" id="snext" type="button" data-i18n="s_next">Next</button>
     </div>
-  </div>
-</section>
-
-<section class="band full" id="puzzle" data-i18n-aria-label="c_label" aria-label="Collage puzzle of eleven photographs by Ashli Sartorelli">
-  <div class="wrap">
-    <div class="collage" id="collage">
-      <div class="board" id="board" role="group" data-i18n-aria-label="c_label" aria-label="Collage puzzle of eleven photographs by Ashli Sartorelli"></div>
-      <div class="cbar">
-        <p id="cmsg" role="status"></p>
-        <div><button class="ghost" id="cshuffle" type="button" data-i18n="c_shuffle">Shuffle</button><button class="ghost" id="csolve" type="button" data-i18n="c_solve">Show the collage</button></div>
-      </div>
-    </div>
-    <noscript><style>#puzzle{display:none!important}</style></noscript>
   </div>
 </section>
 </main>

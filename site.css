@@ -252,7 +252,7 @@ h3.gap{margin-top:32px}
   .fit .crisis p{line-height:1.5;margin:4px 0}
 }
 
-/* About Me: three sections, each filling one screen: her story, the photographs (carousel), the collage puzzle */
+/* About Me: three sections, each filling one screen: the collage puzzle, her story, the photographs (carousel) */
 section.full{display:grid;align-items:center}
 section.full>.wrap{width:100%}
 #work,#puzzle{min-height:calc(100svh - 59px);padding:28px 0}
