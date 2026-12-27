@@ -28,7 +28,14 @@ h2{font-weight:400;font-size:24px;line-height:1.4;margin:40px 0 10px}
 .ph{color:var(--accent-ink)}
 code{font-size:.9em;background:var(--zone);padding:1px 6px;border-radius:4px}
 article[hidden]{display:none}
-footer{margin-top:60px;padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
+/* Same thin footer as in site.css */
+main.wrap{margin-bottom:48px}
+body{min-height:100svh}
+body>footer{position:sticky;top:100svh;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding:2px clamp(18px,4vw,40px);border-top:1px solid var(--line);color:var(--soft);font:16px/1.5 var(--plain)}
+body>footer .who-line{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px}
+body>footer .links{display:flex;gap:24px}
+body>footer .links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:999px){body>footer{padding-block:12px 6px}body>footer .who-line{flex:1 0 100%}}
 </style>
 </head>
 <body>
@@ -444,7 +451,8 @@ footer{margin-top:60px;padding:30px 0 60px;border-top:1px solid var(--line);colo
 </main>
 
 <footer>
-  <div class="wrap"><a href="index.html">My Image</a> · Ashli Sartorelli · Therapeutic Photography · Switzerland · <a href="contact.html" id="ctl">Contact</a></div>
+  <div class="who-line"><span><a href="index.html">My Image</a> · Ashli Sartorelli · Therapeutic Photography · Switzerland</span></div>
+  <div class="links"><a href="contact.html" id="ctl">Contact</a></div>
 </footer>
 
 <script>
