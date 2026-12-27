@@ -252,7 +252,7 @@ h3.gap{margin-top:32px}
   .fit form.cf .ok{margin:0}
   .fit .crisis p{line-height:1.5;margin:4px 0}
   /* About Me: story, facts and the collage side by side; the photographs follow below */
-  #about .wrap,#work .wrap,body:has(#about) header.bar .wrap{max-width:1320px}
+  #about .wrap,#work .wrap,body:has(#about) header.bar .wrap,body:has(#about) footer .wrap{max-width:1320px}
   #about .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.12fr) minmax(0,.9fr);gap:0 28px;align-items:start}
   #about .two{display:contents}
   #about .collage{order:3;max-width:none;margin:8px 0 0}
